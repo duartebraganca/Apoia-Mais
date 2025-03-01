@@ -1,16 +1,10 @@
 # 2LEIC10T5
-**Theme:** Charity and Voluteering APP  
-**Overview:** The app will combine charities and what social problems they're toggling, while also providing a clear view on next related events in the area.  
-**Ideas:** 
-- The app will have a display of the charity associations with the main problem it toggles. You may apply filters if you're looking to help a specific cause.
-- In the main screen the user will have the events happening that day/that week, the respective location and time, and the organzing entity responsible
-- If we decide to take a user apprach, the user may have favorite charities that they're more interested in, and even get notifications about upcoming events
 
 # Apoia+ Development Report
 
 Welcome to the documentation pages of Apoia+!
 
-This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _[your product name]_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
+This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _Apoia+_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
 
 * [Business modeling](#Business-Modelling) 
   * [Product Vision](#Product-Vision)
@@ -47,47 +41,35 @@ Thank you!
 
 Business modeling in software development involves defining the product's vision, understanding market needs, aligning features with user expectations, and setting the groundwork for strategic planning and execution.
 
-### Product Vision
+### Product Vision 
 
-<!-- 
-Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. 
-
-The vision should provide a "high concept" of the product for marketers, developers, and managers.
-
-A product vision describes the essential of the product and sets the direction to where a product is headed, and what the product will deliver in the future. 
-
-**We favor a catchy and concise statement, ideally one sentence.**
-
-We suggest you use the product vision template described in the following link:
-* [How To Create A Convincing Product Vision To Guide Your Team, by uxstudioteam.com](https://uxstudioteam.com/ux-blog/product-vision/)
-
-To learn more about how to write a good product vision, please see:
-* [Vision, by scrumbook.org](http://scrumbook.org/value-stream/vision.html)
-* [Product Management: Product Vision, by ProductPlan](https://www.productplan.com/glossary/product-vision/)
-* [How to write a vision, by dummies.com](https://www.dummies.com/business/marketing/branding/how-to-write-vision-and-mission-statements-for-your-brand/)
-* [20 Inspiring Vision Statement Examples (2019 Updated), by lifehack.org](https://www.lifehack.org/articles/work/20-sample-vision-statement-for-the-new-startup.html)
--->
-
+Our goal is to empower individuals and organizations to make a lasting impact by connecting them with causes they care about, providing an easy-to-use platform to discover and track charity events, while addressing social issues and fostering community engagement through gamification and recognition.
 
 ### Features and Assumptions
-<!-- 
-Indicate an  initial/tentative list of high-level features - high-level capabilities or desired services of the system that are necessary to deliver benefits to the users.
- - Feature XPTO - a few words to briefly describe the feature
- - Feature ABCD - ...
-...
 
-Optionally, indicate an initial/tentative list of assumptions that you are doing about the app and dependencies of the app to other systems.
--->
+**Charity Discovery & Filtering**
+- Browse a list of registered charities/event-organizers, each with a description of their mission.
+- Filter charities by type (e.g., environment, education, healthcare, animal welfare).
+- Search functionality to quickly find a specific charity/event-organizer.
+- Favorite/'like' specific charities/event-organizers.
+  
+**Event Management & Participation**
+- View upcoming charity events, with details like date, location, type and organizing entity.
+- Filter events by location to find nearby opportunities.
+- Manifest interest for events through 'upvotes' directly through the app.
+- Event organizers can create and manage events
+
+**Gamification & Engagement**
+- Earn diverse badges for participating in events
+- User profile with  badge tracking, showing engagement and user history.
+- Notifications for events of favorite or nearby charities and new badges, encouraging continued participation.
+
+**Assumptions & Dependencies**
+- External Charity Database: The in-app listing of charities will rely on an external database "Base de Dados Social" by Nova School Business & Economics that provides information about charities and their associated types (e.g., environment, animal welfare, education). 
 
 ### Elevator Pitch
-<!-- 
-Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
 
-Take a look at the following links to learn some techniques:
-* [Crafting an Elevator Pitch](https://www.mindtools.com/pages/article/elevator-pitch.htm)
-* [The Best Elevator Pitch Examples, Templates, and Tactics - A Guide to Writing an Unforgettable Elevator Speech, by strategypeak.com](https://strategypeak.com/elevator-pitch-examples/)
-* [Top 7 Killer Elevator Pitch Examples, by toggl.com](https://blog.toggl.com/elevator-pitch-examples/)
--->
+Our app empowers individuals to make a meaningful impact by connecting them with charities that align with their passions. Users can easily discover local events and various registered charities, while tracking their contributions to causes like animal welfare, education, and the environment. By leveraging a seamless interface, users can also earn badges for their volunteer efforts, turning their support into a rewarding experience. With a focus on community engagement and an easy to acess listing of charities and their causes, we make it simple for people to get involved and make a difference.
 
 ## Requirements
 
