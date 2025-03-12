@@ -74,6 +74,15 @@ Our app empowers individuals to make a meaningful impact by connecting them with
 ## Requirements
 
 ### User Stories
+
+- As a volunteer, I want to see a list of upcoming charity events so that I can participate in causes I support.
+- As a volunteer, I want to filter events by area so that I can participate in local causes.
+- As a volunteer, I want to see a list of all charities along with their goals so that I can learn about different causes.
+- As a volunteer, I want to filter charities by type and/or name so that I can easily find and focus on the causes I resonate with.
+- As an event organizer, I want to create and list charity events with details like date, location, and cause so that volunteers can sign up.
+- As an event organizer, I want to list my charity and define its goal and type so that users can understand my cause - associated with login.
+- As a volunteer, I want to earn badges for participating in multiple charity events so that I feel motivated to contribute more. 
+
 <!-- 
 In this section, you should describe all kinds of requirements for your module: functional and non-functional requirements.
 
