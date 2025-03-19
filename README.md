@@ -43,7 +43,7 @@ Business modeling in software development involves defining the product's vision
 
 ### Product Vision 
 
-Our goal is to empower individuals and organizations to make a lasting impact by connecting them with causes they care about, providing an easy-to-use platform to discover and track charity events, while addressing social issues and fostering community engagement through gamification and recognition.
+To empower individuals and organizations to make a lasting impact by connecting them with causes they care about.
 
 ### Features and Assumptions
 
