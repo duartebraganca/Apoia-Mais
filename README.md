@@ -115,6 +115,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 <p align="center" justify="center">
   <img src="https://github.com/LEIC-ES-2024-25/2LEIC10T5/blob/main/UMLS/UML%20class.png"/>
 </p>
+
 ## User
 - Represents a general user in the system with basic attributes such as email, phone number, name, and age.
 - Can modify their user ID and phone number.
@@ -149,13 +150,6 @@ At the end, it is good to add a rough indication of the value of the user story 
 - Represents notifications sent to users.
 - Includes text and image content along with the number of interactions.
 - Notifications about events can only be sent to users who have liked the charity associated with the event.
-<!-- 
-To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
-Also provide a short textual description of each concept (domain class). 
-
-Example:
- 
--->
 
 
 ## Architecture and Design
