@@ -43,7 +43,7 @@ Business modeling in software development involves defining the product's vision
 
 ### Product Vision 
 
-To empower individuals and organizations to make a lasting impact by connecting them with causes they care about.
+To empower individuals and charities to make a lasting impact by connecting them with causes they care about.
 
 ### Features and Assumptions
 
