@@ -119,7 +119,6 @@ At the end, it is good to add a rough indication of the value of the user story 
 #### **User**  
 - Represents a general user with attributes like email, phone number, name, and age.  
 - Can modify their user ID and phone number.  
-- Can like charities to receive notifications.  
 
 #### **Profile**  
 - Represents the profile associated with a user.  
@@ -128,7 +127,8 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 #### **Volunteer**  
 - A specialized user role that allows users to like posts and charities.  
-- Volunteers can only unlike events and charities they have previously liked.  
+- Volunteers can only unlike events and charities they have previously liked.
+- Can like charities to receive notifications.  
 
 #### **Event Organizer**  
 - A specialized user role responsible for creating and managing event posts.  
