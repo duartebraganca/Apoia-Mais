@@ -115,6 +115,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 <p align="center" justify="center">
   <img src="https://github.com/LEIC-ES-2024-25/2LEIC10T5/blob/main/UMLS/UML%20class.png"/>
 </p>
+
 #### **User**  
 - Represents a general user with attributes like email, phone number, name, and age.  
 - Can modify their user ID and phone number.  
