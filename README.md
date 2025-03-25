@@ -115,42 +115,40 @@ At the end, it is good to add a rough indication of the value of the user story 
 <p align="center" justify="center">
   <img src="https://github.com/LEIC-ES-2024-25/2LEIC10T5/blob/main/UMLS/UML%20class.png"/>
 </p>
+#### **User**  
+- Represents a general user with attributes like email, phone number, name, and age.  
+- Can modify their user ID and phone number.  
+- Can like charities to receive notifications.  
 
-## User
-- Represents a general user in the system with basic attributes such as email, phone number, name, and age.
-- Can modify their user ID and phone number.
-- Can like charities they want to receive notifications from.
+#### **Profile**  
+- Represents the profile associated with a user.  
+- Contains a profile picture, description, display name, and displayed badge.  
+- Users can update their display name, profile picture, and badge.  
 
-## Profile
-- Represents the profile associated with a user.
-- Contains a profile picture, description, display name, and display badge.
-- Users can change their display name, profile picture, and displayed badge.
+#### **Volunteer**  
+- A specialized user role that allows users to like posts and charities.  
+- Volunteers can only unlike events and charities they have previously liked.  
 
-## Volunteer
-- A specialized user role that allows users to like posts and charities.
-- Volunteers can only unlike events and charities they have previously liked.
+#### **Event Organizer**  
+- A specialized user role responsible for creating and managing event posts.  
+- Can create, edit, delete, and hide posts related to events they manage.  
 
-## Event Organizer
-- A specialized user role responsible for creating and managing event posts.
-- Can create, edit, delete, and hide posts related to events they manage.
+#### **Event Post**  
+- Represents an event-related post in the system.  
+- Contains details like text content, images, meetup date, location, and number of interactions.  
 
-## Event Post
-- Represents an event-related post in the system.
-- Contains information such as text content, images, meetup date, location, and number of interactions.
+#### **Charity**  
+- Represents a charitable organization that hosts events.  
+- Includes attributes like charity ID, website link, UN category, and office location.  
 
-## Charity
-- Represents a charitable organization that hosts events.
-- Contains attributes such as charity ID, website link, UN category, and office location.
+#### **Badge**  
+- Represents achievements or recognition earned by volunteers.  
+- Includes badge ID, token, and category.  
 
-## Badge
-- Represents achievements or recognition earned by volunteers.
-- Includes a badge ID, token, and category.
-
-## Notifications
-- Represents notifications sent to users.
-- Includes text and image content along with the number of interactions.
-- Notifications about events can only be sent to users who have liked the charity associated with the event.
-
+#### **Notifications**  
+- Represents notifications sent to users.  
+- Includes text and image content along with the number of interactions.  
+- Notifications about events can only be sent to users who have liked the charity associated with the event.  
 
 ## Architecture and Design
 <!--
