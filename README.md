@@ -210,7 +210,9 @@ You can find below information and references related with the project managemen
 ### Sprint 0
 
 ### Sprint 1
-
+<p align="center" justify="center">
+  <img src="https://github.com/user-attachments/assets/f94b5d53-b19b-4578-8bae-5f680cef16b6"/>
+</p>
 ### Sprint 2
 
 ### Sprint 3
