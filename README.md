@@ -165,13 +165,13 @@ In this section you should start by briefly describing the components of the pro
 
 ### Logical architecture
 <p align="center" justify="center">
-  <img src="https://github.com/user-attachments/assets/93609c19-e900-4bd0-bf43-dc1c35ffe233"/>
+  <img src="https://github.com/user-attachments/assets/266009db-6b25-48cc-8817-0f074c8b6741"/>
 </p>
 The App UI communicate with the system Logic, which if needed can access the database.
 
 ### Physical architecture
 <p align="center" justify="center">
-  <img src="https://github.com/user-attachments/assets/f8224536-2982-4a33-a802-bc4a24529225"/>
+  <img src="https://github.com/user-attachments/assets/82e1d92d-35aa-46d8-8717-fb7af7887d0c"/>
 </p>
 The User Phone interacts with both the Apoia+ Server and Firebase. Firebase may handle real-time features (e.g., push notifications), while the Apoia+ Server manages business logic and primary data.
 
