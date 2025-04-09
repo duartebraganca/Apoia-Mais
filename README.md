@@ -213,6 +213,10 @@ You can find below information and references related with the project managemen
 <p align="center" justify="center">
   <img src="https://github.com/user-attachments/assets/f94b5d53-b19b-4578-8bae-5f680cef16b6"/>
 </p>
+
+<p align="center" justify="center">
+  <img src="https://github.com/user-attachments/assets/ff8d7ca1-cb26-478b-90fb-2fd94ad7e160"/>
+</p>
 ### Sprint 2
 
 ### Sprint 3
@@ -220,3 +224,11 @@ You can find below information and references related with the project managemen
 ### Sprint 4
 
 ### Final Release
+
+## Sprint Retrospective
+
+### Sprint 1
+
+### Sprint 2
+
+### Sprint 3
