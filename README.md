@@ -217,8 +217,11 @@ You can find below information and references related with the project managemen
 <p align="center" justify="center">
   <img src="https://github.com/user-attachments/assets/ff8d7ca1-cb26-478b-90fb-2fd94ad7e160"/>
 </p>
-### Sprint 2
 
+### Sprint 2
+<p align="center" justify="center">
+  <img src="https://github.com/user-attachments/assets/89fdf267-0cfb-4679-8d52-0d18609f7eeb"/>
+</p>
 ### Sprint 3
 
 ### Sprint 4
@@ -228,6 +231,9 @@ You can find below information and references related with the project managemen
 ## Sprint Retrospective
 
 ### Sprint 1
+During this sprint, our goal was to implement key user stories for the client side of the app, but we were unable to complete all planned work due to time constraints and technical challenges, particularly around database setup. Despite this, the team made partial progress on some stories but the communication could have been better.
+
+Next sprint, we’ll prioritize completing unfinished work, reduce scope to ensure deliverability, and hold mid-sprint check-ins to improve communication. Each team member has committed to specific improvements, such as database setup and story refinement. By applying these changes, we aim for more realistic planning and smoother execution in Sprint 2
 
 ### Sprint 2
 
