@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "440696892010",
+    "firebase_url": "https://apoiamais-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "apoiamais",
+    "storage_bucket": "apoiamais.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:440696892010:android:363aa997f2cc6bfcdb3813",
+        "android_client_info": {
+          "package_name": "com.example.apoiamais"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqiJXXjJUVzA-QNNICL6lQHXjoKrKBuyY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
