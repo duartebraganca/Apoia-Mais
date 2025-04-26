@@ -1,3 +1,4 @@
+import 'package:apoiamais/view/appBar.dart';
 import 'package:flutter/material.dart';
 
 class EventsView extends StatelessWidget {
@@ -5,6 +6,9 @@ class EventsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text('Events page'));
+    return Scaffold(
+      appBar: SharedAppBar(),
+      body: const Center(child: Text('Events')),
+    );
   }
 }
