@@ -1,4 +1,3 @@
-import 'package:apoiamais/view/appBar.dart';
 import 'package:flutter/material.dart';
 
 class ExploreView extends StatelessWidget {

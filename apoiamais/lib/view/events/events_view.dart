@@ -1,4 +1,3 @@
-import 'package:apoiamais/view/appBar.dart';
 import 'package:flutter/material.dart';
 
 class EventsView extends StatelessWidget {
