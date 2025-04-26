@@ -7,7 +7,6 @@ class EventsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: SharedAppBar(),
       body: const Center(child: Text('Events')),
     );
   }
