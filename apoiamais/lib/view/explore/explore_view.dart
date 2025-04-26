@@ -1,3 +1,4 @@
+import 'package:apoiamais/view/appBar.dart';
 import 'package:flutter/material.dart';
 
 class ExploreView extends StatelessWidget {
@@ -5,6 +6,9 @@ class ExploreView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('Explore'));
+    return Scaffold(
+      appBar: SharedAppBar(),
+      body: const Center(child: Text('Explore')),
+    );
   }
 }
