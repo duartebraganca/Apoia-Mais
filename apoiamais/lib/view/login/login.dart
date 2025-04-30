@@ -1,4 +1,5 @@
 import 'package:apoiamais/main.dart';
+import 'package:apoiamais/view/events/events_view.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class LoginPage extends StatelessWidget {
@@ -7,7 +8,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF4C5759),
+      backgroundColor: Color.fromARGB(255, 74, 87, 89),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -47,13 +48,14 @@ class LoginPage extends StatelessWidget {
                   hintText: 'Username',
                   hintStyle: GoogleFonts.sumana(
                     fontSize: 20,
-                    color: Color.fromARGB(255, 34, 40, 41),
+                    color: Color.fromARGB(255, 74, 87, 89)
                     fontWeight: FontWeight.w400,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                   focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(20)),
                     borderSide: BorderSide(
                     color: Color.fromARGB(255, 65, 100, 129),
                     width: 2.0,
@@ -79,13 +81,14 @@ class LoginPage extends StatelessWidget {
                   hintText: 'Password',
                   hintStyle: GoogleFonts.sumana(
                     fontSize: 20,
-                    color: Color.fromARGB(255, 34, 40, 41),
-                    fontWeight: FontWeight.w400,
+                    color: Color.fromARGB(255, 74, 87, 89),
+                    fontWeight: FontWeight.bold,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                   focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(20)),
                     borderSide: BorderSide(
                     color: Color.fromARGB(255, 65, 100, 129),
                     width: 2.0,
@@ -104,7 +107,7 @@ class LoginPage extends StatelessWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => MainApp()),
+                    MaterialPageRoute(builder: (context) => EventsView()),
                   );
                 },
                 child: Text('Login'),
