@@ -17,8 +17,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: ProfileView(), // Use ProfileView as the home widget
-    );
+    
+      return MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
   }
 }
