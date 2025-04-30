@@ -3,6 +3,7 @@ import 'package:apoiamais/view/appBar.dart';
 import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:apoiamais/view/events/login.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
+    return MaterialApp(home: LoginPage());
   }
 }
