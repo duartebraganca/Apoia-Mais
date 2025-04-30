@@ -6,11 +6,8 @@ class ProfileView extends StatelessWidget {
 
   Future<Map<String, dynamic>> fetchUserData() async {
     final doc =
-        await FirebaseFirestore.instance
-            .collection('user') // Access the 'users' collection
-            .doc('userId') // Access the document with ID 'userId'
-            .get();
-    return doc.data() ?? {}; // Return the document data
+        await FirebaseFirestore.instance.collection('user').doc('userId').get();
+    return doc.data() ?? {};
   }
 
   @override
@@ -243,11 +240,27 @@ class ProfileView extends StatelessWidget {
   }
 
   Widget _buildBadgesSection(List<dynamic> badges) {
+    final colors = [
+      Colors.green,
+      Colors.orange,
+      Colors.purple,
+      Colors.yellow,
+      Colors.blue,
+      Colors.red,
+      Colors.teal,
+    ];
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.only(left: 16.0, right: 16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const Divider(
+            thickness: 1.1,
+            color: Colors.grey,
+            indent: 16,
+            endIndent: 16,
+          ),
+          const SizedBox(height: 20),
           const Text(
             'ACHIEVEMENTS',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -257,10 +270,13 @@ class ProfileView extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: Row(
               children:
-                  badges.map((badge) {
+                  badges.asMap().entries.map((entry) {
+                    final index = entry.key;
+                    final badge = entry.value;
+                    final color = colors[index % colors.length];
                     return Row(
                       children: [
-                        _buildAchievementCircle(badge, Colors.blue[100]),
+                        _buildAchievementCircle(badge, color),
                         const SizedBox(width: 10),
                       ],
                     );
@@ -272,14 +288,28 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildAchievementCircle(String badge, Color? color) {
-    return CircleAvatar(
-      radius: 30,
-      backgroundColor: color,
-      child: Text(
-        badge,
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-      ),
+  Widget _buildAchievementCircle(String badge, Color color) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 40,
+          backgroundColor: color,
+          child: Text(
+            badge[0],
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          badge,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 }
