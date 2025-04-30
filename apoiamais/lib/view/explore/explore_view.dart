@@ -13,28 +13,28 @@ class _ExploreViewState extends State<ExploreView> {
   final List<Map<String, dynamic>> charities = [
     {
       'name': 'Charity 1',
-      'image': 'https://i.insider.com/61b104920ee537001845596d?width=800&format=jpeg&auto=webp',
+      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
       'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 2',
-      'image': 'https://i.insider.com/61b104920ee537001845596d?width=800&format=jpeg&auto=webp',
+      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
       'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 3',
-      'image': 'https://i.insider.com/61b104920ee537001845596d?width=800&format=jpeg&auto=webp',
+      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
       'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 4',
-      'image': 'https://i.insider.com/61b104920ee537001845596d?width=800&format=jpeg&auto=webp',
+      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
       'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
