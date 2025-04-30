@@ -1,4 +1,5 @@
 import 'package:apoiamais/view/events/events_view.dart';
+import 'package:apoiamais/view/explore/ctypes_view.dart';
 import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:apoiamais/view/profile/profile_view.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class _NavState extends State<Nav> {
           ),
         ],
       ),
-      body: <Widget>[ExploreView(), EventsView(), ProfileView()][currentIndex],
+      body: <Widget>[CTypesView(), EventsView(), ProfileView()][currentIndex],
     );
   }
 }
