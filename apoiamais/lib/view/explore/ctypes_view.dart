@@ -6,22 +6,49 @@ class CTypesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Column(
         children: [
           // Search Bar
           Padding(
-            padding: const EdgeInsets.all(20.0), // Increased padding around the search bar
+            padding: const EdgeInsets.all(20.0), // Padding around the search bar
             child: SizedBox(
-              height: 40.0, // Keep the search bar slightly smaller
+              height: 50.0, // Taller search bar
               child: TextField(
+                style: const TextStyle(
+                  color: Color(0xFFD9D9D9), // Text color inside the search bar
+                ),
                 decoration: InputDecoration(
                   hintText: 'Search...',
-                  prefixIcon: const Icon(Icons.search),
+                  hintStyle: const TextStyle(
+                    color: Color(0xFFD9D9D9), // Hint text color
+                  ),
+                  prefixIcon: const Icon(
+                    Icons.search,
+                    color: Color(0xFFD9D9D9), // Icon color
+                  ),
                   filled: true,
-                  fillColor: Colors.grey.shade200, // Light background for the search bar
+                  fillColor: Colors.white, // White background for the search bar
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24.0), // Rounded edges for the search bar
-                    borderSide: BorderSide.none, // Remove the border
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9), // Border color
+                      width: 1.5, // Border thickness
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0), // Rounded edges for the enabled state
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9), // Border color
+                      width: 1.5, // Border thickness
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0), // Rounded edges for the focused state
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9), // Border color
+                      width: 1.5, // Border thickness
+                    ),
                   ),
                 ),
               ),
@@ -51,35 +78,56 @@ class CTypesView extends StatelessWidget {
       ),
     );
   }
+}
 
   Widget _buildButton(BuildContext context, String text, Color color) {
-    const Color borderColor = Color(0xFF9FBBCC); // Border color
-    const Color textColor = Color(0xFF9FBBCC); // Text color
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color, // Lighter button color
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24.0), // Rounded edges for buttons
-          side: const BorderSide(color: borderColor, width: 1.0), // Thinner border
-        ),
-        padding: const EdgeInsets.symmetric(vertical: 24.0), // Larger height for buttons
+  const Color borderColor = Color(0xFF9FBBCC); // Border color
+  const Color textColor = Color(0xFF9FBBCC); // Text color
+
+  // Split the text into two lines for "Ambiente & Bem-estar Animal"
+  final isMultiLine = text == 'Ambiente & Bem-Estar Animal';
+  final textParts = isMultiLine ? ['Ambiente &', 'Bem-estar Animal'] : [text];
+
+  return ElevatedButton(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: color, // Lighter button color
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24.0), // Rounded edges for buttons
+        side: const BorderSide(color: borderColor, width: 1.0), // Thinner border
       ),
-      onPressed: () {
-        // Handle button press
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$text pressed')),
-        );
-      },
-      child: Center(
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 16.0, // Smaller text size
-            fontWeight: FontWeight.bold,
-            color: textColor, // Text color #9FBBCC
-          ),
-        ),
-      ),
-    );
-  }
+      padding: const EdgeInsets.symmetric(vertical: 24.0), // Larger height for buttons
+    ),
+    onPressed: () {
+      // Handle button press
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$text pressed')),
+      );
+    },
+    child: Center(
+      child: isMultiLine
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: textParts
+                  .map((line) => Text(
+                        line,
+                        style: const TextStyle(
+                          fontSize: 16.0, // Smaller text size
+                          fontWeight: FontWeight.bold,
+                          color: textColor, // Text color #9FBBCC
+                        ),
+                        textAlign: TextAlign.center,
+                      ))
+                  .toList(),
+            )
+          : Text(
+              text,
+              style: const TextStyle(
+                fontSize: 16.0, // Smaller text size
+                fontWeight: FontWeight.bold,
+                color: textColor, // Text color #9FBBCC
+              ),
+              textAlign: TextAlign.center,
+            ),
+    ),
+  );
 }
