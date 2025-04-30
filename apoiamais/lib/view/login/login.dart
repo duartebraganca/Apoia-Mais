@@ -1,6 +1,6 @@
+import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:apoiamais/view/events/events_view.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -196,7 +196,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildLoginButton() {
-    return Container(
+    return SizedBox(
       width: MediaQuery.of(context).size.width * 0.5,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
@@ -217,7 +217,7 @@ class _LoginPageState extends State<LoginPage> {
                       setState(() => _isLoading = false);
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => EventsView()),
+                        MaterialPageRoute(builder: (context) => RegisterTypePage()),
                       );
                     });
                   }
@@ -249,7 +249,7 @@ class _LoginPageState extends State<LoginPage> {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => EventsView()),
+          MaterialPageRoute(builder: (context) => RegisterTypePage()),
         );
       },
       child: Text(

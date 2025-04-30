@@ -1,0 +1,11 @@
+{
+    "configurations": [
+        {
+            "name": "Flutter (lib/view/login/volunteer_registration.dart)",
+            "type": "dart",
+            "request": "launch",
+            "cwd": "apoiamais",
+            "program": "lib/view/login/volunteer_registration.dart"
+        }
+    ]
+}
