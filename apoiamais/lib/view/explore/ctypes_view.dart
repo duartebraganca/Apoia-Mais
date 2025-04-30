@@ -1,3 +1,4 @@
+import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:flutter/material.dart';
 
 class CTypesView extends StatelessWidget {
@@ -98,9 +99,10 @@ class CTypesView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 24.0), // Larger height for buttons
     ),
     onPressed: () {
-      // Handle button press
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$text pressed')),
+      // Navigate to the ExploreView page
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ExploreView()),
       );
     },
     child: Center(
