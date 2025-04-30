@@ -7,10 +7,10 @@ class ProfileView extends StatelessWidget {
   Future<Map<String, dynamic>> fetchUserData() async {
     final doc =
         await FirebaseFirestore.instance
-            .collection('users')
-            .doc('userId')
+            .collection('user') // Access the 'users' collection
+            .doc('userId') // Access the document with ID 'userId'
             .get();
-    return doc.data() ?? {};
+    return doc.data() ?? {}; // Return the document data
   }
 
   @override
@@ -176,7 +176,7 @@ class ProfileView extends StatelessWidget {
                                   const SizedBox(height: 10),
                                   _buildOverviewCard(
                                     'Earned',
-                                    '${userData['badges'] ?? 0} badges',
+                                    '${userData['badgesNumber'] ?? 0} badges',
                                   ),
                                 ],
                               ),
@@ -187,7 +187,7 @@ class ProfileView extends StatelessWidget {
                                 children: [
                                   _buildOverviewCard(
                                     'Most interested',
-                                    userData['interests'] ?? 'N/A',
+                                    userData['interest'] ?? 'N/A',
                                   ),
                                   const SizedBox(height: 10),
                                   _buildOverviewCard(
@@ -204,6 +204,8 @@ class ProfileView extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(height: 20),
+                _buildBadgesSection(userData['badges'] ?? []),
               ],
             ),
           );
@@ -236,6 +238,47 @@ class ProfileView extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildBadgesSection(List<dynamic> badges) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'ACHIEVEMENTS',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children:
+                  badges.map((badge) {
+                    return Row(
+                      children: [
+                        _buildAchievementCircle(badge, Colors.blue[100]),
+                        const SizedBox(width: 10),
+                      ],
+                    );
+                  }).toList(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAchievementCircle(String badge, Color? color) {
+    return CircleAvatar(
+      radius: 30,
+      backgroundColor: color,
+      child: Text(
+        badge,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
       ),
     );
   }
