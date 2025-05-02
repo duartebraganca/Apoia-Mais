@@ -65,7 +65,7 @@ class RegisterTypePage extends StatelessWidget {
 }
 
 Widget _buildCharityButton(BuildContext context) {
-  return Container(
+  return SizedBox(
     width: MediaQuery.of(context).size.width * 0.8,
     height: MediaQuery.of(context).size.height * 0.07,
     child: ElevatedButton(
@@ -96,7 +96,7 @@ Widget _buildCharityButton(BuildContext context) {
 }
 
 Widget _buildVolunteerButton(BuildContext context) {
-  return Container(
+  return SizedBox(
     width: MediaQuery.of(context).size.width * 0.8,
     height: MediaQuery.of(context).size.height * 0.07,
     child: ElevatedButton(

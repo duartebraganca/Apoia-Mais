@@ -1,3 +1,4 @@
+import 'package:apoiamais/view/events/events_view.dart';
 import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -217,7 +218,7 @@ class _LoginPageState extends State<LoginPage> {
                       setState(() => _isLoading = false);
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => RegisterTypePage()),
+                        MaterialPageRoute(builder: (context) => EventsView()),
                       );
                     });
                   }
