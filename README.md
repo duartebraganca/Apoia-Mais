@@ -232,11 +232,9 @@ You can find below information and references related with the project managemen
 ## Sprint Retrospective
 
 ### Sprint 1
-This sprint was a particularly challenging one, as it marked the moment we realized we had hit a wall with our previous development platform, Flutterflow. Collaboration within the platform proved to be difficult, and its limited capabilities left the team feeling stuck and unsure of how to move forward.
+During this sprint, our goal was to implement key user stories for the client side of the app, but we were unable to complete all planned work due to time constraints and technical challenges, particularly around database setup. Despite this, the team made partial progress on some stories but the communication could have been better.
 
-As a result, we made the collective decision to fully refactor all in-app pages using Flutter. Although it felt like starting from scratch, this shift was a crucial step for both our morale and the future development of the app. It allowed us to regain a sense of direction and control over our work.
-
-Through this process, we successfully rebuilt satisfying versions of all the app’s pages and implemented Firebase integration effectively. Connection between pages is still shakey, especially the login and register pages, which is something we'll work through the next sprint. This not only set a more solid foundation for future sprints but also re-energized the team with a renewed sense of purpose and technical confidence.
+Next sprint, we’ll prioritize completing unfinished work, reduce scope to ensure deliverability, and hold mid-sprint check-ins to improve communication. Each team member has committed to specific improvements, such as database setup and story refinement. By applying these changes, we aim for more realistic planning and smoother execution in Sprint 2
 
 ### Sprint 2
 This sprint was a particularly challenging one, as it marked the moment we realized we had hit a wall with our previous development platform, Flutterflow. Collaboration within the platform proved to be difficult, and its limited capabilities left the team feeling stuck and unsure of how to move forward.
