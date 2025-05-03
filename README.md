@@ -220,9 +220,13 @@ You can find below information and references related with the project managemen
 
 ### Sprint 2
 <p align="center" justify="center">
-  <img src="https://github.com/user-attachments/assets/89fdf267-0cfb-4679-8d52-0d18609f7eeb"/>
+  <img src="https://github.com/user-attachments/assets/33ed1b08-08ef-490e-82d1-d04ab6e34d91)"/>
 </p>
+
 ### Sprint 3
+<p align="center" justify="center">
+ <img src="https://github.com/user-attachments/assets/d072cb3f-5721-4233-ae81-d68b9dc8414d)"/>
+</p>
 
 ### Sprint 4
 
@@ -236,5 +240,10 @@ During this sprint, our goal was to implement key user stories for the client si
 Next sprint, we’ll prioritize completing unfinished work, reduce scope to ensure deliverability, and hold mid-sprint check-ins to improve communication. Each team member has committed to specific improvements, such as database setup and story refinement. By applying these changes, we aim for more realistic planning and smoother execution in Sprint 2
 
 ### Sprint 2
+This sprint was a particularly challenging one, as it marked the moment we realized we had hit a wall with our previous development platform, Flutterflow. Collaboration within the platform proved to be difficult, and its limited capabilities left the team feeling stuck and unsure of how to move forward.
+
+As a result, we made the collective decision to fully refactor all in-app pages using Flutter. Although it felt like starting from scratch, this shift was a crucial step for both our morale and the future development of the app. It allowed us to regain a sense of direction and control over our work.
+
+Through this process, we successfully rebuilt satisfying versions of all the app’s pages and implemented Firebase integration effectively. This not only set a more solid foundation for future sprints but also re-energized the team with a renewed sense of purpose and technical confidence.
 
 ### Sprint 3
