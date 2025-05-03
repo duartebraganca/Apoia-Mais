@@ -238,4 +238,11 @@ As a result, we made the collective decision to fully refactor all in-app pages 
 
 Through this process, we successfully rebuilt satisfying versions of all the app’s pages and implemented Firebase integration effectively. Connection between pages is still shakey, especially the login and register pages, which is something we'll work through the next sprint. This not only set a more solid foundation for future sprints but also re-energized the team with a renewed sense of purpose and technical confidence.
 
+### Sprint 2
+This sprint was a particularly challenging one, as it marked the moment we realized we had hit a wall with our previous development platform, Flutterflow. Collaboration within the platform proved to be difficult, and its limited capabilities left the team feeling stuck and unsure of how to move forward.
+
+As a result, we made the collective decision to fully refactor all in-app pages using Flutter. Although it felt like starting from scratch, this shift was a crucial step for both our morale and the future development of the app. It allowed us to regain a sense of direction and control over our work.
+
+Through this process, we successfully rebuilt satisfying versions of all the app’s pages and implemented Firebase integration effectively. Connection between pages is still shakey, especially the login and register pages, which is something we'll work through the next sprint. This not only set a more solid foundation for future sprints but also re-energized the team with a renewed sense of purpose and technical confidence.
+
 ### Sprint 3
