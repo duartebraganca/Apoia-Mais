@@ -17,7 +17,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
-      return MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
+    return MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
   }
 }
