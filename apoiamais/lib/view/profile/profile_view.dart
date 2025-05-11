@@ -132,6 +132,20 @@ class ProfileView extends StatelessWidget {
                           ],
                         ),
                       ),
+                      Positioned(
+                        top: 20,
+                        right: 20, 
+                        child: IconButton(
+                          icon: const Icon(
+                            Icons.settings,
+                            size: 30,
+                            color: Colors.white, 
+                          ),
+                          onPressed: () {
+                            // Ação ao clicar no botão
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
