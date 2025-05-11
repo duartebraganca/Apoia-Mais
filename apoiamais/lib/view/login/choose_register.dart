@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:apoiamais/view/login/volunteer_registration_page.dart';
 //import 'charity/charity_register_page.dart';
 //import 'package:apoiamais/view/login/volunteer_registration.dart';
 
@@ -103,7 +104,7 @@ Widget _buildVolunteerButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterTypePage()),
+          MaterialPageRoute(builder: (context) => VolunteerRegistrationPage()),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -125,6 +126,7 @@ Widget _buildVolunteerButton(BuildContext context) {
     ),
   );
 }
+
 Widget _buildRedLogo() {
   return RichText(
     text: TextSpan(
