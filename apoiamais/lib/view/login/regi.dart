@@ -1,5 +1,7 @@
+import 'package:apoiamais/auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:apoiamais/view/events/events_view.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -10,24 +12,22 @@ class RegisterPage extends StatefulWidget {
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
+  String errorMessage = '';
   bool _obscurePassword = true;
   bool _isLoading = false;
   bool _agreeToTerms = false;
+
+  final TextEditingController _controllerEmail = TextEditingController();
+  final TextEditingController _controllerPassword = TextEditingController();
+  final TextEditingController _controllerName = TextEditingController();
+  final TextEditingController _controllerAge = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F1E7),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF601700)),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(5.0),
         child: Center(
           child: SingleChildScrollView(
             child: Form(
@@ -35,28 +35,7 @@ class _RegisterPageState extends State<RegisterPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Apoia',
-                          style: GoogleFonts.sumana(
-                            fontSize: 50,
-                            color: const Color(0xFFA76D60),
-                            fontWeight: FontWeight.w100,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '+',
-                          style: GoogleFonts.sumana(
-                            fontSize: 50,
-                            color: const Color(0xFF601700),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _buildLogo(),
                   const SizedBox(height: 20),
                   Text(
                     'Criar Conta',
@@ -74,9 +53,9 @@ class _RegisterPageState extends State<RegisterPage> {
                   _buildEmailField(),
                   const SizedBox(height: 16),
                   _buildPasswordField(),
-                  const SizedBox(height: 24),
+                  _buildErrorMessage(),
                   _buildTermsCheckbox(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 10),
                   _buildRegisterButton(),
                 ],
               ),
@@ -84,6 +63,46 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildLogo() {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Apoia',
+            style: GoogleFonts.sumana(
+              fontSize: 60,
+              color: const Color(0xFFA76D60),
+              fontWeight: FontWeight.w100,
+            ),
+          ),
+          TextSpan(
+            text: '+',
+            style: GoogleFonts.sumana(
+              fontSize: 60,
+              color: const Color(0xFF601700),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildErrorMessage() {
+    return Column(
+      children: [
+        Text(
+          errorMessage,
+          style: GoogleFonts.sumana(
+            fontSize: 20,
+            color: const Color(0xFFC2B39F),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
     );
   }
 
@@ -102,8 +121,9 @@ class _RegisterPageState extends State<RegisterPage> {
         ],
       ),
       child: TextFormField(
+        controller: _controllerAge,
         cursorColor: const Color(0xFF601700),
-        keyboardType: TextInputType.number, // Shows numeric keyboard
+        keyboardType: TextInputType.number,
         decoration: InputDecoration(
           filled: true,
           fillColor: const Color(0xFFFCFAF7),
@@ -117,7 +137,6 @@ class _RegisterPageState extends State<RegisterPage> {
             borderRadius: BorderRadius.circular(20),
             borderSide: BorderSide.none,
           ),
-          // ... (keep your existing border styles)
         ),
         style: GoogleFonts.sumana(
           fontSize: 20,
@@ -153,6 +172,7 @@ class _RegisterPageState extends State<RegisterPage> {
         ],
       ),
       child: TextFormField(
+        controller: _controllerName,
         cursorColor: const Color(0xFF601700),
         decoration: InputDecoration(
           filled: true,
@@ -164,18 +184,6 @@ class _RegisterPageState extends State<RegisterPage> {
             fontWeight: FontWeight.bold,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
             borderSide: BorderSide.none,
           ),
@@ -210,6 +218,7 @@ class _RegisterPageState extends State<RegisterPage> {
         ],
       ),
       child: TextFormField(
+        controller: _controllerEmail,
         cursorColor: const Color(0xFF601700),
         keyboardType: TextInputType.emailAddress,
         decoration: InputDecoration(
@@ -222,18 +231,6 @@ class _RegisterPageState extends State<RegisterPage> {
             fontWeight: FontWeight.bold,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
             borderSide: BorderSide.none,
           ),
@@ -271,6 +268,7 @@ class _RegisterPageState extends State<RegisterPage> {
       ),
       width: MediaQuery.of(context).size.width * 0.8,
       child: TextFormField(
+        controller: _controllerPassword,
         cursorColor: const Color(0xFF601700),
         obscureText: _obscurePassword,
         decoration: InputDecoration(
@@ -283,18 +281,6 @@ class _RegisterPageState extends State<RegisterPage> {
             fontWeight: FontWeight.bold,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-          errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
             borderSide: BorderSide.none,
           ),
@@ -352,6 +338,7 @@ class _RegisterPageState extends State<RegisterPage> {
               activeColor: const Color(0xFF601700),
             ),
           ),
+          const SizedBox(width: 8), // Reduced spacing between checkbox and text
           Expanded(
             child: RichText(
               text: TextSpan(
@@ -403,19 +390,12 @@ class _RegisterPageState extends State<RegisterPage> {
                 ? null
                 : () {
                   if (_formKey.currentState!.validate()) {
-                    setState(() => _isLoading = true);
-                    // Here you would handle the registration logic
-                    Future.delayed(const Duration(seconds: 2), () {
-                      setState(() => _isLoading = false);
-                      // Navigate to the next screen after successful registration
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Registo efetuado com sucesso!'),
-                          backgroundColor: Color(0xFF601700),
-                        ),
-                      );
-                      Navigator.pop(context);
+                    setState(() {
+                      _isLoading = true;
+                      errorMessage = '';
                     });
+                    register();
+                    setState(() => _isLoading = false);
                   }
                 },
         child:
@@ -443,5 +423,23 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
       ),
     );
+  }
+
+  void register() async {
+    try {
+      await authService.value.createAccount(
+        email: _controllerEmail.text,
+        password: _controllerPassword.text,
+      );
+      if (!mounted) return;
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (context) => EventsView()));
+    } catch (e) {
+      //FirebaseAuthException
+      setState(() {
+        errorMessage = e.toString();
+      });
+    }
   }
 }

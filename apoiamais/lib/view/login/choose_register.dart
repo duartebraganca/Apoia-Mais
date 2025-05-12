@@ -1,6 +1,6 @@
+import 'package:apoiamais/view/login/regi.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:apoiamais/view/login/volunteer_registration_page.dart';
 //import 'charity/charity_register_page.dart';
 //import 'package:apoiamais/view/login/volunteer_registration.dart';
 
@@ -73,7 +73,7 @@ Widget _buildCharityButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterTypePage()),
+          MaterialPageRoute(builder: (context) => RegisterPage()),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -104,7 +104,7 @@ Widget _buildVolunteerButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => VolunteerRegistrationPage()),
+          MaterialPageRoute(builder: (context) => RegisterPage()),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -151,37 +151,3 @@ Widget _buildRedLogo() {
     ),
   );
 }
-//class RegisterTypePage extends StatelessWidget {
-  //const RegisterTypePage({super.key});
-
-  //@override
-  //Widget build(BuildContext context) {
-    //return Scaffold(
-      //appBar: AppBar(title: const Text('Register As')),
-      //body: Center(
-        //child: Column(
-          //mainAxisAlignment: MainAxisAlignment.center,
-          //children: [
-            //ElevatedButton(
-              //child: const Text('Volunteer'),
-              //onPressed:
-                  //() => Navigator.push(
-                    //context,
-                    //MaterialPageRoute(builder: (context) => const EventsView()),
-                  //),
-            //),
-            //const SizedBox(height: 20),
-            //ElevatedButton(
-              //onPressed:
-                  //() => Navigator.push(
-                    //context,
-                    //MaterialPageRoute(builder: (context) => const EventsView()),
-                  //),
-              //child: const Text('Charity Organization'),
-            //),
-          //],
-        //),
-      //),
-    //);
-  //}
-//}

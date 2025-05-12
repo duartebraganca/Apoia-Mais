@@ -1,11 +1,11 @@
-import 'package:apoiamais/firebase_options.dart';
-import 'package:apoiamais/view/appBar.dart';
-import 'package:apoiamais/view/login/regi.dart';
-import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
+
+import 'package:apoiamais/view/appBar.dart';
+import 'package:apoiamais/view/nav.dart';
+import 'package:apoiamais/view/login/auth_layout.dart';
+
+import 'package:apoiamais/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:apoiamais/view/login/login.dart';
-import 'package:apoiamais/view/login/regi.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +21,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: RegisterPage());
+    return MaterialApp(home: AuthLayout());
   }
 }

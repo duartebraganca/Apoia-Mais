@@ -1,7 +1,10 @@
-import 'package:apoiamais/view/events/events_view.dart';
+import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:apoiamais/auth.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -11,9 +14,13 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  String errorMessage = '';
   final _formKey = GlobalKey<FormState>();
   bool _obscurePassword = true;
   bool _isLoading = false;
+
+  final TextEditingController _controllerEmail = TextEditingController();
+  final TextEditingController _controllerPassword = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -28,32 +35,12 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Apoia',
-                          style: GoogleFonts.sumana(
-                            fontSize: 60,
-                            color: const Color(0xFFA76D60),
-                            fontWeight: FontWeight.w100,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '+',
-                          style: GoogleFonts.sumana(
-                            fontSize: 60,
-                            color: const Color(0xFF601700),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _buildLogo(),
                   const SizedBox(height: 32),
                   _buildUsernameField(),
                   const SizedBox(height: 16),
                   _buildPasswordField(),
+                  _buildErrorMessage(),
                   const SizedBox(height: 24),
                   _buildLoginButton(),
                   const SizedBox(height: 16),
@@ -67,6 +54,46 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  Widget _buildErrorMessage() {
+    return Column(
+      children: [
+        Text(
+          errorMessage,
+          style: GoogleFonts.sumana(
+            fontSize: 20,
+            color: const Color(0xFFC2B39F),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLogo() {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Apoia',
+            style: GoogleFonts.sumana(
+              fontSize: 60,
+              color: const Color(0xFFA76D60),
+              fontWeight: FontWeight.w100,
+            ),
+          ),
+          TextSpan(
+            text: '+',
+            style: GoogleFonts.sumana(
+              fontSize: 60,
+              color: const Color(0xFF601700),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildUsernameField() {
     return Container(
       width: MediaQuery.of(context).size.width * 0.8,
@@ -74,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color:Color(0x20601700),
+            color: Color(0x20601700),
             spreadRadius: 2,
             blurRadius: 5,
             offset: Offset(0, 3),
@@ -82,6 +109,7 @@ class _LoginPageState extends State<LoginPage> {
         ],
       ),
       child: TextFormField(
+        controller: _controllerEmail,
         cursorColor: const Color(0xFF601700),
         decoration: InputDecoration(
           filled: true,
@@ -139,6 +167,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       width: MediaQuery.of(context).size.width * 0.8,
       child: TextFormField(
+        controller: _controllerPassword,
         cursorColor: const Color(0xFF601700),
         obscureText: _obscurePassword,
         decoration: InputDecoration(
@@ -168,7 +197,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
           suffixIcon: IconButton(
             icon: Icon(
-              _obscurePassword ? Icons.visibility: Icons.visibility_off,
+              _obscurePassword ? Icons.visibility : Icons.visibility_off,
               color: const Color(0xFFC2B39F),
             ),
             onPressed: () {
@@ -196,6 +225,23 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  void login() async {
+    try {
+      await authService.value.login(
+        email: _controllerEmail.text,
+        password: _controllerPassword.text,
+      );
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const ExploreView()),
+      );
+    } on FirebaseAuthException catch (e) {
+      setState(() {
+        errorMessage = e.message ?? "This is not Working";
+      });
+    }
+  }
+
   Widget _buildLoginButton() {
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.5,
@@ -214,25 +260,22 @@ class _LoginPageState extends State<LoginPage> {
                 : () {
                   if (_formKey.currentState!.validate()) {
                     setState(() => _isLoading = true);
-                    Future.delayed(const Duration(seconds: 1), () {
-                      setState(() => _isLoading = false);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => EventsView()),
-                      );
-                    });
+                    login();
+                    setState(() => _isLoading = false);
                   }
                 },
         child:
             _isLoading
-              ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF601700)),
-                strokeWidth: 2,
-                ),
-              )
+                ? const SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      Color(0xFF601700),
+                    ),
+                    strokeWidth: 2,
+                  ),
+                )
                 : Text(
                   'Log in',
                   style: GoogleFonts.sumana(
