@@ -13,29 +13,37 @@ class _ExploreViewState extends State<ExploreView> {
   final List<Map<String, dynamic>> charities = [
     {
       'name': 'Charity 1',
-      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
-      'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
+      'image':
+          'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
+      'description':
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 2',
-      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
-      'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
+      'image':
+          'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
+      'description':
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 3',
-      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
-      'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
+      'image':
+          'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
+      'description':
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
     {
       'name': 'Charity 4',
-      'image': 'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
-      'description': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
+      'image':
+          'https://preview.redd.it/everyone-in-hl2s-promotional-art-is-the-lightskin-stare-v0-4ibrgqf762ea1.jpeg?width=1066&format=pjpg&auto=webp&s=e222e64a6f935f35f73c228624626d5edcfdbf9c',
+      'description':
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.',
       'location': 'Cascais',
       'isFavorited': false,
     },
@@ -47,6 +55,7 @@ class _ExploreViewState extends State<ExploreView> {
       charities[index]['isFavorited'] = !charities[index]['isFavorited'];
     });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -60,13 +69,15 @@ class _ExploreViewState extends State<ExploreView> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: 30,),
               // Charity Name and Favorite Icon
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Text(
-                      charity['name'].toUpperCase(), // Convert name to uppercase
+                      charity['name']
+                          .toUpperCase(), // Convert name to uppercase
                       style: GoogleFonts.bebasNeue(
                         fontSize: 24.0, // Font size for Bebas Neue
                         fontWeight: FontWeight.bold,

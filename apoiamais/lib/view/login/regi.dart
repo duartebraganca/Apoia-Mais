@@ -1,7 +1,7 @@
 import 'package:apoiamais/auth.dart';
+import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:apoiamais/view/events/events_view.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -434,7 +434,7 @@ class _RegisterPageState extends State<RegisterPage> {
       if (!mounted) return;
       Navigator.of(
         context,
-      ).pushReplacement(MaterialPageRoute(builder: (context) => EventsView()));
+      ).pushReplacement(MaterialPageRoute(builder: (context) => ExploreView()));
     } catch (e) {
       //FirebaseAuthException
       setState(() {

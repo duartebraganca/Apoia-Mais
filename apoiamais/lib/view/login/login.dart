@@ -35,13 +35,14 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  _buildExploreButton(),
                   _buildLogo(),
                   const SizedBox(height: 32),
                   _buildUsernameField(),
                   const SizedBox(height: 16),
                   _buildPasswordField(),
                   _buildErrorMessage(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   _buildLoginButton(),
                   const SizedBox(height: 16),
                   _buildRegisterButton(),
@@ -54,18 +55,51 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  Widget _buildExploreButton() {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width * 0.5,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFFF8F1E7),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
+          ),
+        ),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ExploreView()),
+          );
+        },
+        child: Text(
+          'Ir para Explorar',
+          style: GoogleFonts.sumana(
+            fontSize: 20,
+            color: const Color(0xFF601700),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildErrorMessage() {
-    return Column(
-      children: [
-        Text(
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Align(
+        alignment: Alignment.center,
+        child: Text(
           errorMessage,
+          textAlign: TextAlign.center,
           style: GoogleFonts.sumana(
             fontSize: 20,
             color: const Color(0xFFC2B39F),
             fontWeight: FontWeight.bold,
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -237,7 +271,7 @@ class _LoginPageState extends State<LoginPage> {
       );
     } on FirebaseAuthException catch (e) {
       setState(() {
-        errorMessage = e.message ?? "This is not Working";
+        errorMessage = e.code;
       });
     }
   }
@@ -307,3 +341,36 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
+
+  //Widget _buildLogoutButton() {
+    //return SizedBox(
+      //width: MediaQuery.of(context).size.width * 0.5,
+      //child: ElevatedButton(
+        //style: ElevatedButton.styleFrom(
+          //backgroundColor: const Color(0xFFF8F1E7),
+          //elevation: 0,
+          //shape: RoundedRectangleBorder(
+            //borderRadius: BorderRadius.circular(20),
+            //side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
+          //),
+        //),
+        //onPressed: logout,
+        //child: Text(
+          //'Log Out',
+          //style: GoogleFonts.sumana(
+            //fontSize: 20,
+            //color: const Color(0xFF601700),
+            //fontWeight: FontWeight.bold,
+          //),
+        //),
+      //),
+    //);
+  //}
+
+  //void logout() async {
+    //await authService.value.signOut();
+    //if (!mounted) return;
+    //Navigator.of(context).pushReplacement(
+      //MaterialPageRoute(builder: (context) => const LoginPage()),
+    //);
+  //}
