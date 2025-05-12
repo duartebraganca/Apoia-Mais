@@ -6,18 +6,17 @@ import 'package:apoiamais/view/login/auth_layout.dart';
 
 import 'package:apoiamais/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:apoiamais/view/profile/profile_view.dart'; // Import ProfileView
+import 'firebase_options.dart'; // Import Firebase options
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  ); // Initialize Firebase
-  runApp(const MainApp());
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
