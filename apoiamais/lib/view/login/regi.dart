@@ -1,7 +1,18 @@
 import 'package:apoiamais/auth.dart';
-import 'package:apoiamais/view/explore/explore_view.dart';
+import 'package:apoiamais/view/appBar.dart';
+import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+
+const Color kBackgroundColor = Color(0xFFF8F1E7);
+const Color kPrimaryColor = Color(0xFF601700);
+const Color kSecondaryColor = Color(0xFFA76D60);
+const Color kTextColor = Color(0xFF6B6255);
+const Color kHintTextColor = Color(0xFFC2B39F);
+const Color kFillColor = Color(0xFFFCFAF7);
+const Color kBorderColor = Color(0xFFD9C9B4);
+const Color kShadowColor = Color(0x20601700);
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -12,20 +23,20 @@ class RegisterPage extends StatefulWidget {
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
-  String errorMessage = '';
-  bool _obscurePassword = true;
-  bool _isLoading = false;
-  bool _agreeToTerms = false;
-
   final TextEditingController _controllerEmail = TextEditingController();
   final TextEditingController _controllerPassword = TextEditingController();
   final TextEditingController _controllerName = TextEditingController();
   final TextEditingController _controllerAge = TextEditingController();
 
+  String errorMessage = '';
+  bool _obscurePassword = true;
+  bool _isLoading = false;
+  bool _agreeToTerms = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F1E7),
+      backgroundColor: kBackgroundColor,
       body: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Center(
@@ -37,14 +48,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   _buildLogo(),
                   const SizedBox(height: 20),
-                  Text(
-                    'Criar Conta',
-                    style: GoogleFonts.sumana(
-                      fontSize: 30,
-                      color: const Color(0xFF601700),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  _buildTitle(),
                   const SizedBox(height: 32),
                   _buildNameField(),
                   const SizedBox(height: 16),
@@ -66,6 +70,8 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
+  // --- Widget Builders ---
+
   Widget _buildLogo() {
     return RichText(
       text: TextSpan(
@@ -74,7 +80,7 @@ class _RegisterPageState extends State<RegisterPage> {
             text: 'Apoia',
             style: GoogleFonts.sumana(
               fontSize: 60,
-              color: const Color(0xFFA76D60),
+              color: kSecondaryColor,
               fontWeight: FontWeight.w100,
             ),
           ),
@@ -82,7 +88,7 @@ class _RegisterPageState extends State<RegisterPage> {
             text: '+',
             style: GoogleFonts.sumana(
               fontSize: 60,
-              color: const Color(0xFF601700),
+              color: kPrimaryColor,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -91,225 +97,96 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
-  Widget _buildErrorMessage() {
-    return Column(
-      children: [
-        Text(
-          errorMessage,
-          style: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFC2B39F),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAgeField() {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.8,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x20601700),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
-      child: TextFormField(
-        controller: _controllerAge,
-        cursorColor: const Color(0xFF601700),
-        keyboardType: TextInputType.number,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: const Color(0xFFFCFAF7),
-          hintText: 'Idade',
-          hintStyle: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFC2B39F),
-            fontWeight: FontWeight.bold,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-        ),
-        style: GoogleFonts.sumana(
-          fontSize: 20,
-          color: const Color(0xFF601700),
-          fontWeight: FontWeight.bold,
-        ),
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Por favor insira a sua idade';
-          }
-          final age = int.tryParse(value);
-          if (age == null || age <= 13) {
-            return 'Idade inválida (deve ser > 12)';
-          }
-          return null;
-        },
+  Widget _buildTitle() {
+    return Text(
+      'Criar Conta',
+      style: GoogleFonts.sumana(
+        fontSize: 30,
+        color: kPrimaryColor,
+        fontWeight: FontWeight.bold,
       ),
     );
   }
 
   Widget _buildNameField() {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.8,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x20601700),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
-      child: TextFormField(
-        controller: _controllerName,
-        cursorColor: const Color(0xFF601700),
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: const Color(0xFFFCFAF7),
-          hintText: 'Nome de Utilizador',
-          hintStyle: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFC2B39F),
-            fontWeight: FontWeight.bold,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-        ),
-        style: GoogleFonts.sumana(
-          fontSize: 20,
-          color: const Color(0xFF601700),
-          fontWeight: FontWeight.bold,
-        ),
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Por favor insira o seu nome';
-          }
-          return null;
-        },
-      ),
+    return _buildTextField(
+      controller: _controllerName,
+      hintText: 'Nome de Utilizador',
+      validator: (value) => value?.isEmpty ?? true ? 'Por favor insira o seu nome' : null,
+    );
+  }
+
+  Widget _buildAgeField() {
+    return _buildTextField(
+      controller: _controllerAge,
+      hintText: 'Idade',
+      keyboardType: TextInputType.number,
+      validator: (value) {
+        if (value?.isEmpty ?? true) return 'Por favor insira a sua idade';
+        final age = int.tryParse(value!);
+        if (age == null || age <= 13) return 'Idade inválida (deve ser > 12)';
+        return null;
+      },
     );
   }
 
   Widget _buildEmailField() {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.8,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x20601700),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
-      child: TextFormField(
-        controller: _controllerEmail,
-        cursorColor: const Color(0xFF601700),
-        keyboardType: TextInputType.emailAddress,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: const Color(0xFFFCFAF7),
-          hintText: 'Email',
-          hintStyle: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFC2B39F),
-            fontWeight: FontWeight.bold,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
-        ),
-        style: GoogleFonts.sumana(
-          fontSize: 20,
-          color: const Color(0xFF601700),
-          fontWeight: FontWeight.bold,
-        ),
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Por favor insira o seu email';
-          }
-          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-            return 'Por favor insira um email válido';
-          }
-          return null;
-        },
-      ),
+    return _buildTextField(
+      controller: _controllerEmail,
+      hintText: 'Email',
+      keyboardType: TextInputType.emailAddress,
+      validator: (value) {
+        if (value?.isEmpty ?? true) return 'Por favor insira o seu email';
+        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value!)) {
+          return 'Por favor insira um email válido';
+        }
+        return null;
+      },
     );
   }
 
   Widget _buildPasswordField() {
     return Container(
+      width: MediaQuery.of(context).size.width * 0.8,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x20601700),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
+        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
       ),
-      width: MediaQuery.of(context).size.width * 0.8,
       child: TextFormField(
         controller: _controllerPassword,
-        cursorColor: const Color(0xFF601700),
+        cursorColor: kPrimaryColor,
         obscureText: _obscurePassword,
         decoration: InputDecoration(
           filled: true,
-          fillColor: const Color(0xFFFCFAF7),
+          fillColor: kFillColor,
           hintText: 'Password',
-          hintStyle: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFC2B39F),
-            fontWeight: FontWeight.bold,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-            borderSide: BorderSide.none,
-          ),
+          hintStyle: _hintTextStyle(),
+          border: _inputBorder(),
           suffixIcon: IconButton(
             icon: Icon(
               _obscurePassword ? Icons.visibility : Icons.visibility_off,
-              color: const Color(0xFFC2B39F),
+              color: kHintTextColor,
             ),
-            onPressed: () {
-              setState(() {
-                _obscurePassword = !_obscurePassword;
-              });
-            },
+            onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
           ),
         ),
-        style: GoogleFonts.sumana(
-          fontSize: 20,
-          color: const Color(0xFF601700),
-          fontWeight: FontWeight.bold,
-        ),
+        style: _inputTextStyle(),
         validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Por favor insira a password';
-          }
-          if (value.length < 8) {
-            return 'Password deve ter pelo menos 8 caracteres';
-          }
+          if (value?.isEmpty ?? true) return 'Por favor insira a password';
+          if (value!.length < 8) return 'Password deve ter pelo menos 8 caracteres';
           return null;
         },
+      ),
+    );
+  }
+
+  Widget _buildErrorMessage() {
+    return Text(
+      errorMessage,
+      style: GoogleFonts.sumana(
+        fontSize: 20,
+        color: kHintTextColor,
+        fontWeight: FontWeight.bold,
       ),
     );
   }
@@ -320,48 +197,33 @@ class _RegisterPageState extends State<RegisterPage> {
       child: Row(
         children: [
           Theme(
-            data: ThemeData(
+            data: Theme.of(context).copyWith(
               checkboxTheme: CheckboxThemeData(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                side: const BorderSide(color: Color(0xFF601700), width: 1.5),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                side: const BorderSide(color: kPrimaryColor, width: 1.5),
               ),
             ),
             child: Checkbox(
               value: _agreeToTerms,
-              onChanged: (bool? value) {
-                setState(() {
-                  _agreeToTerms = value ?? false;
-                });
-              },
-              activeColor: const Color(0xFF601700),
+              onChanged: (bool? value) => setState(() => _agreeToTerms = value ?? false),
+              activeColor: kPrimaryColor,
             ),
           ),
-          const SizedBox(width: 8), // Reduced spacing between checkbox and text
+          const SizedBox(width: 8),
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: GoogleFonts.sumana(
-                  fontSize: 16,
-                  color: const Color(0xFF6B6255),
-                ),
+                style: GoogleFonts.sumana(fontSize: 16, color: kTextColor),
                 children: const [
                   TextSpan(text: 'Eu aceito os '),
                   TextSpan(
                     text: 'Termos de Serviço',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      decoration: TextDecoration.underline,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
                   ),
                   TextSpan(text: ' e a '),
                   TextSpan(
                     text: 'Política de Privacidade',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      decoration: TextDecoration.underline,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
                   ),
                 ],
               ),
@@ -378,68 +240,113 @@ class _RegisterPageState extends State<RegisterPage> {
       height: 50,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFF8F1E7),
+          backgroundColor: kBackgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
+            side: const BorderSide(color: kBorderColor, width: 3),
           ),
         ),
-        onPressed:
-            (_isLoading || !_agreeToTerms)
-                ? null
-                : () {
-                  if (_formKey.currentState!.validate()) {
-                    setState(() {
-                      _isLoading = true;
-                      errorMessage = '';
-                    });
-                    register();
-                    setState(() => _isLoading = false);
-                  }
-                },
-        child:
-            _isLoading
-                ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFF601700),
-                    ),
-                    strokeWidth: 2,
-                  ),
-                )
-                : Text(
-                  'Registar',
-                  style: GoogleFonts.sumana(
-                    fontSize: 20,
-                    color:
-                        _agreeToTerms
-                            ? const Color(0xFF601700)
-                            : const Color(0xFFC2B39F),
-                    fontWeight: FontWeight.bold,
-                  ),
+        onPressed: (_isLoading || !_agreeToTerms) ? null : _handleRegister,
+        child: _isLoading
+            ? const CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                strokeWidth: 2,
+              )
+            : Text(
+                'Registar',
+                style: GoogleFonts.sumana(
+                  fontSize: 20,
+                  color: _agreeToTerms ? kPrimaryColor : kHintTextColor,
+                  fontWeight: FontWeight.bold,
                 ),
+              ),
       ),
     );
   }
 
-  void register() async {
+  // --- Helper Methods ---
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String hintText,
+    TextInputType? keyboardType,
+    String? Function(String?)? validator,
+  }) {
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.8,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
+      ),
+      child: TextFormField(
+        controller: controller,
+        cursorColor: kPrimaryColor,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: kFillColor,
+          hintText: hintText,
+          hintStyle: _hintTextStyle(),
+          border: _inputBorder(),
+        ),
+        style: _inputTextStyle(),
+        validator: validator,
+      ),
+    );
+  }
+
+  TextStyle _hintTextStyle() {
+    return GoogleFonts.sumana(
+      fontSize: 20,
+      color: kHintTextColor,
+      fontWeight: FontWeight.bold,
+    );
+  }
+
+  TextStyle _inputTextStyle() {
+    return GoogleFonts.sumana(
+      fontSize: 20,
+      color: kPrimaryColor,
+      fontWeight: FontWeight.bold,
+    );
+  }
+
+  OutlineInputBorder _inputBorder() {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(20),
+      borderSide: BorderSide.none,
+    );
+  }
+
+  // --- Logic Methods ---
+
+  Future<void> _handleRegister() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isLoading = true;
+      errorMessage = '';
+    });
+
     try {
       await authService.value.createAccount(
         email: _controllerEmail.text,
         password: _controllerPassword.text,
       );
+
       if (!mounted) return;
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (context) => ExploreView()));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => MaterialApp(
+            home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+          ),
+        ),
+      );
     } catch (e) {
-      //FirebaseAuthException
-      setState(() {
-        errorMessage = e.toString();
-      });
+      setState(() => errorMessage = e.toString());
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 }

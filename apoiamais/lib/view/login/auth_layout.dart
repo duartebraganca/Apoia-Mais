@@ -1,7 +1,8 @@
 import 'package:apoiamais/auth.dart';
+import 'package:apoiamais/view/appBar.dart';
 import 'package:apoiamais/view/login/login.dart';
+import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
-import 'package:apoiamais/view/explore/explore_view.dart';
 
 class AuthLayout extends StatelessWidget {
   const AuthLayout({super.key, this.pageIfNotConnected});
@@ -17,11 +18,8 @@ class AuthLayout extends StatelessWidget {
           stream: authService.authStateChanges,
           builder: (context, snapshot) {
             Widget widget;
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              print("bruhmoment");
-            }
             if (snapshot.hasData) {
-              widget = const ExploreView();
+              widget =  MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
             } else {
               widget = const LoginPage();
             }

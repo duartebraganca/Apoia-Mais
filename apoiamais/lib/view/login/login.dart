@@ -1,5 +1,7 @@
+import 'package:apoiamais/view/appBar.dart';
 import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:apoiamais/view/login/choose_register.dart';
+import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -70,11 +72,11 @@ class _LoginPageState extends State<LoginPage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const ExploreView()),
-          );
+            MaterialPageRoute(builder: (context) => const MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav())))
+            );
         },
         child: Text(
-          'Ir para Explorar',
+          'Entrar sem login',
           style: GoogleFonts.sumana(
             fontSize: 20,
             color: const Color(0xFF601700),
@@ -341,36 +343,3 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
-
-  //Widget _buildLogoutButton() {
-    //return SizedBox(
-      //width: MediaQuery.of(context).size.width * 0.5,
-      //child: ElevatedButton(
-        //style: ElevatedButton.styleFrom(
-          //backgroundColor: const Color(0xFFF8F1E7),
-          //elevation: 0,
-          //shape: RoundedRectangleBorder(
-            //borderRadius: BorderRadius.circular(20),
-            //side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
-          //),
-        //),
-        //onPressed: logout,
-        //child: Text(
-          //'Log Out',
-          //style: GoogleFonts.sumana(
-            //fontSize: 20,
-            //color: const Color(0xFF601700),
-            //fontWeight: FontWeight.bold,
-          //),
-        //),
-      //),
-    //);
-  //}
-
-  //void logout() async {
-    //await authService.value.signOut();
-    //if (!mounted) return;
-    //Navigator.of(context).pushReplacement(
-      //MaterialPageRoute(builder: (context) => const LoginPage()),
-    //);
-  //}

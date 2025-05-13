@@ -1,5 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:apoiamais/view/login/login.dart';
+import 'package:apoiamais/auth.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -133,15 +137,16 @@ class ProfileView extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-                        top: 20,
-                        right: 20, 
+                        top: 100,
+                        right: 20,
                         child: IconButton(
                           icon: const Icon(
-                            Icons.settings,
+                            Icons.logout,
                             size: 30,
-                            color: Colors.white, 
+                            color: Colors.white,
                           ),
                           onPressed: () {
+                            logout(context);
                             // Ação ao clicar no botão
                           },
                         ),
@@ -325,5 +330,16 @@ class ProfileView extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  void logout(BuildContext context) async {
+    try {
+      await authService.value.signOut();
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+      );
+    } on FirebaseAuthException catch (e) {
+      print(e);
+    }
   }
 }
