@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
-
-import 'package:apoiamais/view/appBar.dart';
-import 'package:apoiamais/view/nav.dart';
 import 'package:apoiamais/view/login/auth_layout.dart';
-
 import 'package:apoiamais/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:apoiamais/view/profile/profile_view.dart'; // Import ProfileView
-import 'firebase_options.dart'; // Import Firebase options
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

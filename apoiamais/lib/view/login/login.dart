@@ -76,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
             );
         },
         child: Text(
-          'Entrar sem login',
+          'Debug',
           style: GoogleFonts.sumana(
             fontSize: 20,
             color: const Color(0xFF601700),
