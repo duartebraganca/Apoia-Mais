@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 
 class EventsView extends StatefulWidget {
   const EventsView({super.key});
@@ -9,7 +11,7 @@ class EventsView extends StatefulWidget {
 
 class _EventsViewState extends State<EventsView> {
   bool _isSelectingDistrict = false;
-  String? _selectedDistrict;
+  String? _selectedDistrict = 'Porto';
 
   final List<String> _districts = [
     'Aveiro', 'Beja', 'Braga', 'Bragança', 'Castelo Branco',
@@ -17,6 +19,9 @@ class _EventsViewState extends State<EventsView> {
     'Lisboa', 'Portalegre', 'Porto', 'Santarém',
     'Setúbal', 'Viana do Castelo', 'Vila Real', 'Viseu'
   ];
+
+    final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
 
   @override
   Widget build(BuildContext context) {
@@ -32,33 +37,105 @@ class _EventsViewState extends State<EventsView> {
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                const SizedBox(height: 16),
-                const Text(
-                  'Today in Porto',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
+          child: StreamBuilder<QuerySnapshot>(
+            stream: _firestore
+                .collection('events')
+                .where('district', isEqualTo: _selectedDistrict)
+                .orderBy('date', descending: false)
+                .snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                print('Firestore Error: ${snapshot.error}');
+                return Center(child: Text('Error: ${snapshot.error}'));
+              }
+
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                print('Waiting for data...');
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                print('No data found. Selected district: $_selectedDistrict');
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Today in $_selectedDistrict',
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text('No charity events found in this district'),
+                    ],
                   ),
-                  textAlign: TextAlign.center,
+                );
+              }
+
+              final events = snapshot.data!.docs;
+              print('Found ${events.length} events');
+              events.forEach((doc) {
+                print('Event data: ${doc.data()}');
+              });
+
+              return SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 16),
+                    Text(
+                      'Today in $_selectedDistrict',
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: events.length,
+                      itemBuilder: (context, index) {
+                        final event = events[index];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: _buildEventCard(
+                            event['title'],
+                            event['organization'],
+                            event['timePosted'],
+                            event['category'],
+                            event['imageUrl'],
+                            event['time'],
+                            event['description'],
+                          ),
+                        );
+                      },
+                    ),
+                    _buildChangeLocationButton(),
+                    const SizedBox(height: 80),
+                  ],
                 ),
-                const SizedBox(height: 24),
-                _buildEventCard(),
-                const SizedBox(height: 16),
-                _buildChangeLocationButton(),
-                const SizedBox(height: 80),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ],
     );
   }
 
-  Widget _buildEventCard() {
+
+  Widget _buildEventCard(
+    String title,
+    String organization,
+    String timePosted,
+    String category,
+    String imageUrl,
+    String time,
+    String description,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -76,11 +153,11 @@ class _EventsViewState extends State<EventsView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildEventHeader(),
+            _buildEventHeader(organization, timePosted),
             const SizedBox(height: 12),
-            const Text(
-              'COMMUNITY FUNDRAISER',
-              style: TextStyle(
+            Text(
+              category.toUpperCase(),
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -88,18 +165,16 @@ class _EventsViewState extends State<EventsView> {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.network(
-                '800x500?community event#1',
+                imageUrl,
                 width: double.infinity,
                 height: 200,
                 fit: BoxFit.cover,
               ),
             ),
             const SizedBox(height: 12),
-            _buildEventTime(),
+            _buildEventTime(time),
             const SizedBox(height: 12),
-            const Text(
-              'Join us for a special community fundraiser event to support local children\'s education programs. There will be food, music, and activities for everyone!',
-            ),
+            Text(description),
             const SizedBox(height: 12),
             _buildActionButtons(),
           ],
@@ -108,35 +183,35 @@ class _EventsViewState extends State<EventsView> {
     );
   }
 
-  Widget _buildEventHeader() {
+  Widget _buildEventHeader(String organization, String timePosted) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           width: 50,
           height: 50,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: Colors.white,
             image: DecorationImage(
               fit: BoxFit.cover,
-              image: NetworkImage('200x200?charity#1'),
+              image: NetworkImage('https://via.placeholder.com/200x200?text=${organization[0]}'),
             ),
             shape: BoxShape.circle,
           ),
         ),
         const SizedBox(width: 12),
-        const Column(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Charity for Children',
-              style: TextStyle(
+              organization,
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
-              'posted 2h ago',
-              style: TextStyle(
+              'posted $timePosted',
+              style: const TextStyle(
                 color: Colors.grey,
                 fontSize: 12,
               ),
@@ -147,32 +222,33 @@ class _EventsViewState extends State<EventsView> {
     );
   }
 
-  Widget _buildEventTime() {
-    return const Row(
-      children: [
-        Text(
-          'TIME',
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
+  Widget _buildEventTime(String timeRange) {
+  return Row(
+    children: [
+      const Text(
+        'TIME',
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
         ),
-        SizedBox(width: 8),
-        Text(
-          '..............................',
-          style: TextStyle(
-            color: Colors.grey,
-          ),
+      ),
+      const SizedBox(width: 8),
+      const Text(
+        '..............................',
+        style: TextStyle(
+          color: Colors.grey,
         ),
-        SizedBox(width: 8),
-        Text(
-          '19h00 - 22h00',
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-          ),
+      ),
+      const SizedBox(width: 8),
+      Text(
+        timeRange,
+        style: const TextStyle(
+          fontWeight: FontWeight.w500,
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
+}
+
 
   Widget _buildActionButtons() {
     return Row(
@@ -359,7 +435,7 @@ class _EventsViewState extends State<EventsView> {
                 }).toList(),
                 onChanged: (value) {
                   setState(() {
-                    _selectedDistrict = value;
+                    _selectedDistrict = value!;
                   });
                 },
               ),
@@ -427,6 +503,7 @@ class _EventsViewState extends State<EventsView> {
       ),
     );
   }
+
 
   Widget _buildTextButton(String text, {required VoidCallback onPressed}) {
     return TextButton(
