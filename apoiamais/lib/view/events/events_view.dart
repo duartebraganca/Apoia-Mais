@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:carousel_slider/carousel_slider.dart' as carousel;
+import 'package:carousel_slider/carousel_controller.dart' as carousel_controller;
 
 
 class EventsView extends StatefulWidget {
@@ -36,6 +38,17 @@ class _EventsViewState extends State<EventsView> {
   Widget _buildEventsListView() {
   return Column(
     children: [
+      const SizedBox(height: 16),
+      Text(
+        'Today in $_selectedDistrict',
+        style: const TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.bold,
+        ),
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: 24),
+      
       Expanded(
         child: StreamBuilder<QuerySnapshot>(
           stream: _firestore
@@ -54,46 +67,49 @@ class _EventsViewState extends State<EventsView> {
 
             final events = snapshot.data!.docs;
 
-            return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
+            if (events.isEmpty) {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 16),
-                  Text(
-                    'Today in $_selectedDistrict',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  
-                  if (events.isEmpty)
-                    const Text(
-                      'No charity events found in this district',
-                      textAlign: TextAlign.center,
-                    ),
-                  
-                  if (events.isNotEmpty)
-                    ...events.map((doc) => Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: _buildEventCard(
-                        doc['title'],
-                        doc['organization'],
-                        doc['timePosted'],
-                        doc['category'],
-                        doc['imageUrl'],
-                        doc['time'],
-                        doc['description'],
-                      ),
-                    )).toList(),
-                  
+                  const Text('No charity events found in this district'),
                   const SizedBox(height: 24),
                   _buildChangeLocationButton(),
-                  const SizedBox(height: 80),
                 ],
-              ),
+              );
+            }
+
+            return Column(
+              children: [
+                Expanded(
+                  child: carousel.CarouselSlider.builder(
+                    itemCount: events.length,
+                    options: carousel.CarouselOptions(
+                      height: double.infinity,
+                      viewportFraction: 0.85,
+                      enlargeCenterPage: true,
+                      enableInfiniteScroll: false,
+                    ),
+                    itemBuilder: (context, index, realIndex) {
+                      final event = events[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: _buildEventCard(
+                          event['title'],
+                          event['organization'],
+                          event['timePosted'],
+                          event['category'],
+                          event['imageUrl'],
+                          event['time'],
+                          event['description'],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 24),
+                _buildChangeLocationButton(),
+                const SizedBox(height: 40),
+              ],
             );
           },
         ),
