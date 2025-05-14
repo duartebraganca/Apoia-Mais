@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:carousel_slider/carousel_slider.dart' as carousel;
-import 'package:carousel_slider/carousel_controller.dart' as carousel_controller;
+import 'package:card_swiper/card_swiper.dart';
 
 
 class EventsView extends StatefulWidget {
@@ -57,10 +56,7 @@ class _EventsViewState extends State<EventsView> {
               .orderBy('date')
               .snapshots(),
           builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return Center(child: Text('Error: ${snapshot.error}'));
-            }
-
+            if (snapshot.hasError) return Center(child: Text('Error: ${snapshot.error}'));
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
             }
@@ -81,18 +77,12 @@ class _EventsViewState extends State<EventsView> {
             return Column(
               children: [
                 Expanded(
-                  child: carousel.CarouselSlider.builder(
+                  child: Swiper(
                     itemCount: events.length,
-                    options: carousel.CarouselOptions(
-                      height: double.infinity,
-                      viewportFraction: 0.85,
-                      enlargeCenterPage: true,
-                      enableInfiniteScroll: false,
-                    ),
-                    itemBuilder: (context, index, realIndex) {
+                    itemBuilder: (context, index) {
                       final event = events[index];
                       return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.all(16),
                         child: _buildEventCard(
                           event['title'],
                           event['organization'],
@@ -104,9 +94,19 @@ class _EventsViewState extends State<EventsView> {
                         ),
                       );
                     },
+                    layout: SwiperLayout.STACK,
+                    itemWidth: MediaQuery.of(context).size.width * 0.8,
+                    itemHeight: MediaQuery.of(context).size.height * 0.7,
+                    duration: 300,
+                    pagination: const SwiperPagination(
+                      margin: EdgeInsets.only(bottom: 40),
+                      builder: DotSwiperPaginationBuilder(
+                        activeColor: Color(0xFF5BA1AB),
+                        color: Colors.grey,
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 24),
                 _buildChangeLocationButton(),
                 const SizedBox(height: 40),
               ],
