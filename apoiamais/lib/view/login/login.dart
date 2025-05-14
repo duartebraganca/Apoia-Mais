@@ -8,6 +8,16 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:apoiamais/auth.dart';
 
+// Colors
+const Color backgroundColor = Color(0xFFF8F1E7);
+const Color primaryColor = Color(0xFF601700);
+const Color secondaryColor = Color(0xFFA76D60);
+const Color lightTextColor = Color(0xFFC2B39F);
+const Color borderColor = Color(0xFFD9C9B4);
+const Color shadowColor = Color(0x20601700);
+const Color formFillColor = Color(0xFFFCFAF7);
+const Color mediumTextColor = Color(0xFF6B6255);
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -27,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F1E7),
+      backgroundColor: backgroundColor,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -62,21 +72,21 @@ class _LoginPageState extends State<LoginPage> {
       width: MediaQuery.of(context).size.width * 0.5,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFF8F1E7),
+          backgroundColor: backgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
+            side: const BorderSide(color: borderColor, width: 3),
           ),
         ),
         onPressed: () {
+          Navigator.pop(context);
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder:
-                  (context) => const MaterialApp(
-                    home: Scaffold(appBar: SharedAppBar(), body: Nav()),
-                  ),
+              builder: (context) => const MaterialApp(
+                home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+              ),
             ),
           );
         },
@@ -84,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
           'Debug',
           style: GoogleFonts.sumana(
             fontSize: 20,
-            color: const Color(0xFF601700),
+            color: primaryColor,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -102,7 +112,7 @@ class _LoginPageState extends State<LoginPage> {
           textAlign: TextAlign.center,
           style: GoogleFonts.sumana(
             fontSize: 20,
-            color: const Color(0xFFC2B39F),
+            color: lightTextColor,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -118,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
             text: 'Apoia',
             style: GoogleFonts.sumana(
               fontSize: 60,
-              color: const Color(0xFFA76D60),
+              color: secondaryColor,
               fontWeight: FontWeight.w100,
             ),
           ),
@@ -126,7 +136,7 @@ class _LoginPageState extends State<LoginPage> {
             text: '+',
             style: GoogleFonts.sumana(
               fontSize: 60,
-              color: const Color(0xFF601700),
+              color: primaryColor,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -142,23 +152,23 @@ class _LoginPageState extends State<LoginPage> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Color(0x20601700),
+            color: shadowColor,
             spreadRadius: 2,
             blurRadius: 5,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: TextFormField(
         controller: _controllerEmail,
-        cursorColor: const Color(0xFF601700),
+        cursorColor: primaryColor,
         decoration: InputDecoration(
           filled: true,
-          fillColor: const Color(0xFFFCFAF7),
+          fillColor: formFillColor,
           hintText: 'Nome de Utilizador',
           hintStyle: GoogleFonts.sumana(
             fontSize: 20,
-            color: const Color(0xFFC2B39F),
+            color: lightTextColor,
             fontWeight: FontWeight.bold,
           ),
           border: OutlineInputBorder(
@@ -180,7 +190,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         style: GoogleFonts.sumana(
           fontSize: 20,
-          color: const Color(0xFF601700),
+          color: primaryColor,
           fontWeight: FontWeight.bold,
         ),
         validator: (value) {
@@ -199,7 +209,7 @@ class _LoginPageState extends State<LoginPage> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x20601700),
+            color: shadowColor,
             spreadRadius: 2,
             blurRadius: 5,
             offset: Offset(0, 3),
@@ -209,15 +219,15 @@ class _LoginPageState extends State<LoginPage> {
       width: MediaQuery.of(context).size.width * 0.8,
       child: TextFormField(
         controller: _controllerPassword,
-        cursorColor: const Color(0xFF601700),
+        cursorColor: primaryColor,
         obscureText: _obscurePassword,
         decoration: InputDecoration(
           filled: true,
-          fillColor: const Color(0xFFFCFAF7),
+          fillColor: formFillColor,
           hintText: 'Password',
           hintStyle: GoogleFonts.sumana(
             fontSize: 20,
-            color: const Color(0xFFC2B39F),
+            color: lightTextColor,
             fontWeight: FontWeight.bold,
           ),
           border: OutlineInputBorder(
@@ -239,7 +249,7 @@ class _LoginPageState extends State<LoginPage> {
           suffixIcon: IconButton(
             icon: Icon(
               _obscurePassword ? Icons.visibility : Icons.visibility_off,
-              color: const Color(0xFFC2B39F),
+              color: lightTextColor,
             ),
             onPressed: () {
               setState(() {
@@ -250,7 +260,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         style: GoogleFonts.sumana(
           fontSize: 20,
-          color: const Color(0xFF601700),
+          color: primaryColor,
           fontWeight: FontWeight.bold,
         ),
         validator: (value) {
@@ -279,7 +289,8 @@ class _LoginPageState extends State<LoginPage> {
         MaterialPageRoute(
           builder: (context) => MaterialApp(
             home: Scaffold(appBar: SharedAppBar(), body: Nav()),
-          ),)
+          ),
+        ),
       );
     } on FirebaseAuthException catch (e) {
       setState(() {
@@ -293,43 +304,39 @@ class _LoginPageState extends State<LoginPage> {
       width: MediaQuery.of(context).size.width * 0.5,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFF8F1E7),
+          backgroundColor: backgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0xFFD9C9B4), width: 3),
+            side: const BorderSide(color: borderColor, width: 3),
           ),
         ),
-        onPressed:
-            _isLoading
-                ? null
-                : () {
-                  if (_formKey.currentState!.validate()) {
-                    setState(() => _isLoading = true);
-                    login();
-                    setState(() => _isLoading = false);
-                  }
-                },
-        child:
-            _isLoading
-                ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFF601700),
-                    ),
-                    strokeWidth: 2,
-                  ),
-                )
-                : Text(
-                  'Log in',
-                  style: GoogleFonts.sumana(
-                    fontSize: 20,
-                    color: const Color(0xFF601700),
-                    fontWeight: FontWeight.bold,
-                  ),
+        onPressed: _isLoading
+            ? null
+            : () {
+                if (_formKey.currentState!.validate()) {
+                  setState(() => _isLoading = true);
+                  login();
+                  setState(() => _isLoading = false);
+                }
+              },
+        child: _isLoading
+            ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(primaryColor),
+                  strokeWidth: 2,
                 ),
+              )
+            : Text(
+                'Log in',
+                style: GoogleFonts.sumana(
+                  fontSize: 20,
+                  color: primaryColor,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
       ),
     );
   }
@@ -346,7 +353,7 @@ class _LoginPageState extends State<LoginPage> {
         'Não tens conta? Regista-te!',
         style: GoogleFonts.sumana(
           fontSize: 20,
-          color: const Color(0xFF6B6255),
+          color: mediumTextColor,
           fontWeight: FontWeight.w400,
         ),
       ),
