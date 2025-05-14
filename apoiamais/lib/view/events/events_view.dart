@@ -34,97 +34,73 @@ class _EventsViewState extends State<EventsView> {
   }
 
   Widget _buildEventsListView() {
-    return Column(
-      children: [
-        Expanded(
-          child: StreamBuilder<QuerySnapshot>(
-            stream: _firestore
-                .collection('events')
-                .where('district', isEqualTo: _selectedDistrict)
-                .orderBy('date', descending: false)
-                .snapshots(),
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                print('Firestore Error: ${snapshot.error}');
-                return Center(child: Text('Error: ${snapshot.error}'));
-              }
+  return Column(
+    children: [
+      Expanded(
+        child: StreamBuilder<QuerySnapshot>(
+          stream: _firestore
+              .collection('events')
+              .where('district', isEqualTo: _selectedDistrict)
+              .orderBy('date')
+              .snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            }
 
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                print('Waiting for data...');
-                return const Center(child: CircularProgressIndicator());
-              }
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-              if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                print('No data found. Selected district: $_selectedDistrict');
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Today in $_selectedDistrict',
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      const Text('No charity events found in this district'),
-                    ],
+            final events = snapshot.data!.docs;
+
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+                  Text(
+                    'Today in $_selectedDistrict',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                );
-              }
-
-              final events = snapshot.data!.docs;
-              print('Found ${events.length} events');
-              events.forEach((doc) {
-                print('Event data: ${doc.data()}');
-              });
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 16),
-                    Text(
-                      'Today in $_selectedDistrict',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  const SizedBox(height: 24),
+                  
+                  if (events.isEmpty)
+                    const Text(
+                      'No charity events found in this district',
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 24),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: events.length,
-                      itemBuilder: (context, index) {
-                        final event = events[index];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: _buildEventCard(
-                            event['title'],
-                            event['organization'],
-                            event['timePosted'],
-                            event['category'],
-                            event['imageUrl'],
-                            event['time'],
-                            event['description'],
-                          ),
-                        );
-                      },
-                    ),
-                    _buildChangeLocationButton(),
-                    const SizedBox(height: 80),
-                  ],
-                ),
-              );
-            },
-          ),
+                  
+                  if (events.isNotEmpty)
+                    ...events.map((doc) => Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _buildEventCard(
+                        doc['title'],
+                        doc['organization'],
+                        doc['timePosted'],
+                        doc['category'],
+                        doc['imageUrl'],
+                        doc['time'],
+                        doc['description'],
+                      ),
+                    )).toList(),
+                  
+                  const SizedBox(height: 24),
+                  _buildChangeLocationButton(),
+                  const SizedBox(height: 80),
+                ],
+              ),
+            );
+          },
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
+}
 
 
   Widget _buildEventCard(
