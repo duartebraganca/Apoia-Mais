@@ -72,8 +72,13 @@ class _LoginPageState extends State<LoginPage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav())))
-            );
+            MaterialPageRoute(
+              builder:
+                  (context) => const MaterialApp(
+                    home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+                  ),
+            ),
+          );
         },
         child: Text(
           'Debug',
@@ -268,8 +273,13 @@ class _LoginPageState extends State<LoginPage> {
         password: _controllerPassword.text,
       );
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const ExploreView()),
+      Navigator.pop(context);
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => MaterialApp(
+            home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+          ),)
       );
     } on FirebaseAuthException catch (e) {
       setState(() {
