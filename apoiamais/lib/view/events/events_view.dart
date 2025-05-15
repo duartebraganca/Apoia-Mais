@@ -336,62 +336,40 @@ class _EventsViewState extends State<EventsView> {
   }
 
   Widget _buildDistrictMapPreview() {
-    return Container(
-      height: 300,
-      decoration: BoxDecoration(
-        color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(
-            blurRadius: 4,
-            color: Color(0x20000000),
-            offset: Offset(0, 2),
-          ),
-        ],
+  return Container(
+    height: 300,
+    decoration: BoxDecoration(
+      color: Colors.grey[200],
+      borderRadius: BorderRadius.circular(12),
+      boxShadow: const [
+        BoxShadow(
+          blurRadius: 4,
+          color: Color(0x20000000),
+          offset: Offset(0, 2),
+        ),
+      ],
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: _buildMapImage(),
+    ),
+  );
+}
+
+Widget _buildMapImage() {
+  return Stack(
+    children: [
+      Image.asset(
+        'lib/assets/images/map_placeholder.png',
+        width: double.infinity,
+        height: double.infinity,
+        fit: BoxFit.cover,
       ),
-      child: Stack(
-        children: [
-          Image.asset(
-            'lib/assets/images/map_placeholder.png',
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.cover,
-          ),
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.transparent,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 120,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'Porto',
-                        style: TextStyle(
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+    ],
+  );
+}
+
+
 
   Widget _buildDistrictDropdown() {
     return Container(
@@ -565,3 +543,4 @@ Widget _buildNetworkImage(String imageUrl) {
     ),
   );
 }
+
