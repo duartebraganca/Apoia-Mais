@@ -107,6 +107,7 @@ class _EventsViewState extends State<EventsView> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 24),
                 _buildChangeLocationButton(),
                 const SizedBox(height: 40),
               ],
@@ -128,77 +129,50 @@ class _EventsViewState extends State<EventsView> {
   String time,
   String description,
 ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8), 
-      child: Container(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.9,
-        ),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: const [
-            BoxShadow(
-              blurRadius: 4,
-              color: Color(0x1A000000),
-              offset: Offset(0, 2),
-            ),
-          ],
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildEventHeader(organization, timePosted),
-              const SizedBox(height: 12),
-              Text(
-                category.toUpperCase(),
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.network(
-                  imageUrl.trim(), // Trim whitespace from URL
-                  width: double.infinity,
-                  height: 200,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      height: 200,
-                      color: Colors.grey[200],
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          value: loadingProgress.expectedTotalBytes != null
-                              ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
-                              : null,
-                        ),
-                      ),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 200,
-                    color: Colors.grey[200],
-                    child: const Icon(Icons.error_outline, color: Colors.red),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              _buildEventTime(time),
-              const SizedBox(height: 12),
-              Text(description),
-              const SizedBox(height: 12),
-              _buildActionButtons(),
-            ],
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    child: Container(
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width * 0.9,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: const [
+          BoxShadow(
+            blurRadius: 4,
+            color: Color(0x1A000000),
+            offset: Offset(0, 2),
           ),
+        ],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildEventHeader(organization, timePosted),
+            const SizedBox(height: 12),
+            Text(
+              category.toUpperCase(),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildNetworkImage(imageUrl),
+            const SizedBox(height: 12),
+            _buildEventTime(time),
+            const SizedBox(height: 12),
+            Text(description),
+            const SizedBox(height: 12),
+            _buildActionButtons(),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
 
   Widget _buildEventHeader(String organization, String timePosted) {
@@ -212,7 +186,7 @@ class _EventsViewState extends State<EventsView> {
             color: Colors.white,
             image: DecorationImage(
               fit: BoxFit.cover,
-              image: NetworkImage('https://via.placeholder.com/200x200?text=${organization[0]}'),
+              image: NetworkImage('https://basededadossocial.s3.amazonaws.com/media/public/logo/SeweWMFK3J1VBurCzrBOpWKg.png'),
             ),
             shape: BoxShape.circle,
           ),
@@ -378,7 +352,7 @@ class _EventsViewState extends State<EventsView> {
       child: Stack(
         children: [
           Image.asset(
-            'assets/images/map_placeholder.jpg',
+            'lib/assets/images/map_placeholder.jpg',
             width: double.infinity,
             height: double.infinity,
             fit: BoxFit.cover,
@@ -563,4 +537,31 @@ class _EventsViewState extends State<EventsView> {
       ),
     );
   }
+}
+
+Widget _buildNetworkImage(String imageUrl) {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(8),
+    child: Image.network(
+      imageUrl, 
+      width: double.infinity,
+      height: 200,
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          height: 200,
+          color: Colors.grey[200],
+          child: Center(
+            child: CircularProgressIndicator(
+              value: loadingProgress.expectedTotalBytes != null
+                  ? loadingProgress.cumulativeBytesLoaded / 
+                    loadingProgress.expectedTotalBytes!
+                  : null,
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }
