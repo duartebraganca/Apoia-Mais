@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:card_swiper/card_swiper.dart';
 
-
+ 
 class EventsView extends StatefulWidget {
   const EventsView({super.key});
 
@@ -81,28 +81,28 @@ class _EventsViewState extends State<EventsView> {
                     itemCount: events.length,
                     itemBuilder: (context, index) {
                       final event = events[index];
-                      return Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: _buildEventCard(
-                          event['title'],
-                          event['organization'],
-                          event['timePosted'],
-                          event['category'],
-                          event['imageUrl'],
-                          event['time'],
-                          event['description'],
-                        ),
+                      return _buildEventCard(
+                        event['title'],
+                        event['organization'],
+                        event['timePosted'],
+                        event['category'],
+                        event['imageUrl'],
+                        event['time'],
+                        event['description'],
                       );
                     },
                     layout: SwiperLayout.STACK,
-                    itemWidth: MediaQuery.of(context).size.width * 0.8,
-                    itemHeight: MediaQuery.of(context).size.height * 0.7,
+                    itemWidth: MediaQuery.of(context).size.width * 0.85, // Adjusted width
+                    itemHeight: MediaQuery.of(context).size.height * 0.75,
                     duration: 300,
+                    viewportFraction: 0.82, // Better side visibility
                     pagination: const SwiperPagination(
-                      margin: EdgeInsets.only(bottom: 40),
+                      margin: EdgeInsets.only(bottom: 20),
                       builder: DotSwiperPaginationBuilder(
                         activeColor: Color(0xFF5BA1AB),
-                        color: Colors.grey,
+                        color: Color(0xFFEEEEEE),
+                        size: 8,
+                        activeSize: 10,
                       ),
                     ),
                   ),
@@ -120,60 +120,86 @@ class _EventsViewState extends State<EventsView> {
 
 
   Widget _buildEventCard(
-    String title,
-    String organization,
-    String timePosted,
-    String category,
-    String imageUrl,
-    String time,
-    String description,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: const [
-          BoxShadow(
-            blurRadius: 4,
-            color: Color(0x1A000000),
-            offset: Offset(0, 2),
-          ),
-        ],
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildEventHeader(organization, timePosted),
-            const SizedBox(height: 12),
-            Text(
-              category.toUpperCase(),
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+  String title,
+  String organization,
+  String timePosted,
+  String category,
+  String imageUrl,
+  String time,
+  String description,
+) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8), 
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.9,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: const [
+            BoxShadow(
+              blurRadius: 4,
+              color: Color(0x1A000000),
+              offset: Offset(0, 2),
             ),
-            const SizedBox(height: 12),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                imageUrl,
-                width: double.infinity,
-                height: 200,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildEventTime(time),
-            const SizedBox(height: 12),
-            Text(description),
-            const SizedBox(height: 12),
-            _buildActionButtons(),
           ],
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildEventHeader(organization, timePosted),
+              const SizedBox(height: 12),
+              Text(
+                category.toUpperCase(),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  imageUrl.trim(), // Trim whitespace from URL
+                  width: double.infinity,
+                  height: 200,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Container(
+                      height: 200,
+                      color: Colors.grey[200],
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
+                              : null,
+                        ),
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    height: 200,
+                    color: Colors.grey[200],
+                    child: const Icon(Icons.error_outline, color: Colors.red),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildEventTime(time),
+              const SizedBox(height: 12),
+              Text(description),
+              const SizedBox(height: 12),
+              _buildActionButtons(),
+            ],
+          ),
         ),
       ),
     );
   }
+
 
   Widget _buildEventHeader(String organization, String timePosted) {
     return Row(
@@ -262,34 +288,37 @@ class _EventsViewState extends State<EventsView> {
   }
 
   Widget _buildChangeLocationButton() {
-    return SizedBox(
-      width: double.infinity,
-      child: OutlinedButton.icon(
-        onPressed: () {
-          setState(() {
-            _isSelectingDistrict = true;
-          });
-        },
-        icon: const Icon(
-          Icons.arrow_forward,
-          color: Color(0xFF507583),
-          size: 20,
-        ),
-        label: const Text(
-          'Change Location',
-          style: TextStyle(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24), 
+      child: SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: () {
+            setState(() {
+              _isSelectingDistrict = true;
+            });
+          },
+          icon: const Icon(
+            Icons.arrow_forward,
             color: Color(0xFF507583),
-            fontWeight: FontWeight.w600,
+            size: 20,
           ),
-        ),
-        style: OutlinedButton.styleFrom(
-          side: const BorderSide(
-            color: Color(0xFF507583),
-            width: 1,
+          label: const Text(
+            'Change Location',
+            style: TextStyle(
+              color: Color(0xFF507583),
+              fontWeight: FontWeight.w600,
+            ),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+          style: OutlinedButton.styleFrom(
+            side: const BorderSide(
+              color: Color(0xFF507583),
+              width: 1,
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
           ),
         ),
       ),
