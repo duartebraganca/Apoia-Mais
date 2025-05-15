@@ -12,13 +12,29 @@ class EventsView extends StatefulWidget {
 
 class _EventsViewState extends State<EventsView> {
   bool _isSelectingDistrict = false;
+  
   String? _selectedDistrict = 'Porto';
 
+
   final List<String> _districts = [
-    'Aveiro', 'Beja', 'Braga', 'Bragança', 'Castelo Branco',
-    'Coimbra', 'Évora', 'Faro', 'Guarda', 'Leiria',
-    'Lisboa', 'Portalegre', 'Porto', 'Santarém',
-    'Setúbal', 'Viana do Castelo', 'Vila Real', 'Viseu'
+    'Aveiro',
+    'Beja',
+    'Braga',
+    'Bragança',
+    'Castelo Branco',
+    'Coimbra',
+    'Évora',
+    'Faro',
+    'Guarda',
+    'Leiria',
+    'Lisboa',
+    'Portalegre',
+    'Porto',
+    'Santarém',
+    'Setúbal',
+    'Viana do Castelo',
+    'Vila Real',
+    'Viseu',
   ];
 
     final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -28,9 +44,10 @@ class _EventsViewState extends State<EventsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFBF9F5),
-      body: _isSelectingDistrict 
-          ? _buildDistrictSelectionView()
-          : _buildEventsListView(),
+      body:
+          _isSelectingDistrict
+              ? _buildDistrictSelectionView()
+              : _buildEventsListView(),
     );
   }
 
@@ -106,6 +123,7 @@ class _EventsViewState extends State<EventsView> {
                       ),
                     ),
                   ),
+
                 ),
                 const SizedBox(height: 24),
                 _buildChangeLocationButton(),
@@ -242,6 +260,7 @@ class _EventsViewState extends State<EventsView> {
 }
 
 
+
   Widget _buildActionButtons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -252,11 +271,7 @@ class _EventsViewState extends State<EventsView> {
           Icons.location_on_outlined,
           onPressed: () {},
         ),
-        _buildIconButton(
-          'Upvote',
-          Icons.star_outlined,
-          onPressed: () {},
-        ),
+        _buildIconButton('Upvote', Icons.star_outlined, onPressed: () {}),
       ],
     );
   }
@@ -307,18 +322,13 @@ class _EventsViewState extends State<EventsView> {
           children: [
             const Text(
               'Select District',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             const Text(
               'Choose a district to explore local events',
-              style: TextStyle(
-                color: Colors.grey,
-              ),
+              style: TextStyle(color: Colors.grey),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -377,10 +387,7 @@ Widget _buildMapImage() {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: Colors.grey[300]!,
-          width: 1,
-        ),
+        border: Border.all(color: Colors.grey[300]!, width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -400,12 +407,13 @@ Widget _buildMapImage() {
                 hint: const Text('Select a district from the list'),
                 isExpanded: true,
                 underline: const SizedBox(),
-                items: _districts.map((String district) {
-                  return DropdownMenuItem<String>(
-                    value: district,
-                    child: Text(district),
-                  );
-                }).toList(),
+                items:
+                    _districts.map((String district) {
+                      return DropdownMenuItem<String>(
+                        value: district,
+                        child: Text(district),
+                      );
+                    }).toList(),
                 onChanged: (value) {
                   setState(() {
                     _selectedDistrict = value!;
@@ -424,25 +432,16 @@ Widget _buildMapImage() {
       onPressed: () {
         // Handle current location selection
       },
-      icon: const Icon(
-        Icons.my_location,
-        color: Color(0xFF5BA1AB),
-        size: 20,
-      ),
+      icon: const Icon(Icons.my_location, color: Color(0xFF5BA1AB), size: 20),
       label: const Text(
         'Use Current Location',
-        style: TextStyle(
-          color: Color(0xFF5BA1AB),
-        ),
+        style: TextStyle(color: Color(0xFF5BA1AB)),
       ),
       style: TextButton.styleFrom(
         backgroundColor: const Color(0x1A4B39EF),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(
-            color: Color(0xFF5BA1AB),
-            width: 1,
-          ),
+          side: const BorderSide(color: Color(0xFF5BA1AB), width: 1),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
@@ -468,10 +467,7 @@ Widget _buildMapImage() {
         ),
         child: const Text(
           'Continue',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -483,9 +479,7 @@ Widget _buildMapImage() {
       onPressed: onPressed,
       style: TextButton.styleFrom(
         backgroundColor: const Color(0x1A4B39EF),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
       child: Text(
@@ -508,9 +502,7 @@ Widget _buildMapImage() {
       icon: Icon(icon, size: 16),
       label: Text(text),
       style: TextButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
     );
@@ -543,4 +535,6 @@ Widget _buildNetworkImage(String imageUrl) {
     ),
   );
 }
+
+
 
