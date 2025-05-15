@@ -352,7 +352,7 @@ class _EventsViewState extends State<EventsView> {
       child: Stack(
         children: [
           Image.asset(
-            'lib/assets/images/map_placeholder.jpg',
+            'lib/assets/images/map_placeholder.png',
             width: double.infinity,
             height: double.infinity,
             fit: BoxFit.cover,
