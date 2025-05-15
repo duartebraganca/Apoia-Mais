@@ -269,7 +269,7 @@ class _LoginPageState extends State<LoginPage> {
       );
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const ExploreView()),
+        MaterialPageRoute(builder: (context) => ExploreView(onBackPressed: () => Navigator.pop(context))),
       );
     } on FirebaseAuthException catch (e) {
       setState(() {

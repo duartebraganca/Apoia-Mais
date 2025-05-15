@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart'; // Import Google Fonts package
+import 'package:google_fonts/google_fonts.dart';
 
 class ExploreView extends StatefulWidget {
-  const ExploreView({super.key});
+  // Add a callback for the back button
+  final VoidCallback onBackPressed;
+  
+  const ExploreView({
+    super.key,
+    required this.onBackPressed,
+  });
 
   @override
   State<ExploreView> createState() => _ExploreViewState();
@@ -56,106 +62,104 @@ class _ExploreViewState extends State<ExploreView> {
     });
   }
 
-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      // Charity List
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16.0),
-        itemCount: charities.length,
-        itemBuilder: (context, index) {
-          final charity = charities[index];
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 30,),
-              // Charity Name and Favorite Icon
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      charity['name']
-                          .toUpperCase(), // Convert name to uppercase
-                      style: GoogleFonts.bebasNeue(
-                        fontSize: 24.0, // Font size for Bebas Neue
-                        fontWeight: FontWeight.bold,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+Widget build(BuildContext context) {
+  return Scaffold(
+    // Charity List
+    body: ListView.builder(
+      padding: const EdgeInsets.all(16.0),
+      itemCount: charities.length,
+      itemBuilder: (context, index) {
+        final charity = charities[index];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20), // Reduced height from 30 to 20
+            // Charity Name and Favorite Icon
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    charity['name'].toUpperCase(),
+                    style: GoogleFonts.bebasNeue(
+                      fontSize: 24.0,
+                      fontWeight: FontWeight.bold,
                     ),
-                  ),
-                  IconButton(
-                    icon: Icon(
-                      charity['isFavorited']
-                          ? Icons.favorite
-                          : Icons.favorite_border,
-                      color: charity['isFavorited'] ? Colors.red : Colors.grey,
-                    ),
-                    onPressed: () => toggleFavorite(index),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8.0),
-              // Charity Card
-              Card(
-                margin: const EdgeInsets.only(bottom: 16.0),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Charity Image
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8.0),
-                        child: Image.network(
-                          charity['image'],
-                          width: 80,
-                          height: 80,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(width: 16.0),
-                      // Charity Details
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 8.0),
-                            // Charity Description
-                            Text(
-                              charity['description'],
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                color: Colors.grey,
-                              ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 8.0),
-                            // Charity Location
-                            Text(
-                              charity['location'],
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.blueGrey,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
+                IconButton(
+                  icon: Icon(
+                    charity['isFavorited']
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: charity['isFavorited'] ? Colors.red : Colors.grey,
+                  ),
+                  onPressed: () => toggleFavorite(index),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4.0), // Reduced height from 8.0 to 4.0
+            // Charity Card
+            Card(
+              margin: const EdgeInsets.only(bottom: 16.0),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.0),
               ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Charity Image
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8.0),
+                      child: Image.network(
+                        charity['image'],
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(width: 16.0),
+                    // Charity Details
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 8.0),
+                          // Charity Description
+                          Text(
+                            charity['description'],
+                            style: const TextStyle(
+                              fontSize: 14.0,
+                              color: Colors.grey,
+                            ),
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 8.0),
+                          // Charity Location
+                          Text(
+                            charity['location'],
+                            style: const TextStyle(
+                              fontSize: 14.0,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
 }
