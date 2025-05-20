@@ -72,14 +72,22 @@ class _ExploreViewState extends State<ExploreView> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.selectedCategory),
+          backgroundColor: Colors.transparent, // Transparent background
+          elevation: 0,
+          title: Text(
+            widget.selectedCategory,
+            style: GoogleFonts.poppins(
+              fontSize: 18.0,
+              color: Colors.black.withOpacity(0.6), // Same color as card text
+              fontWeight: FontWeight.normal,
+            ),
+          ),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: widget.onBackPressed,
+            color: Colors.black.withOpacity(0.6), // Match text color
           ),
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 0,
+          foregroundColor: Colors.black.withOpacity(0.6), // Match text color
         ),
         body:
             isLoading
