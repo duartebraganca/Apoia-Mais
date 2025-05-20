@@ -63,7 +63,12 @@ class _ExploreViewState extends State<ExploreView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+  return WillPopScope(
+    onWillPop: () async {
+      widget.onBackPressed();
+      return false; // Prevent default pop
+    },
+    child: Scaffold(
       appBar: AppBar(
         title: Text(widget.selectedCategory),
         leading: IconButton(
@@ -202,6 +207,7 @@ class _ExploreViewState extends State<ExploreView> {
                     );
                   },
                 ),
-    );
+    ),
+  );
   }
 }

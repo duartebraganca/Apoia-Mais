@@ -14,7 +14,51 @@ class CTypesView extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          // ...Search bar stays unchanged
+          // Search Bar
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: SizedBox(
+              height: 50.0,
+              child: TextField(
+                style: const TextStyle(
+                  color: Color(0xFFD9D9D9),
+                ),
+                decoration: InputDecoration(
+                  hintText: 'Search for a charity',
+                  hintStyle: const TextStyle(
+                    color: Color(0xFFD9D9D9),
+                  ),
+                  prefixIcon: const Icon(
+                    Icons.search,
+                    color: Color(0xFFD9D9D9),
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0),
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9),
+                      width: 1.5,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0),
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9),
+                      width: 1.5,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0),
+                    borderSide: const BorderSide(
+                      color: Color(0xFFD9D9D9),
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -22,7 +66,7 @@ class CTypesView extends StatelessWidget {
                 crossAxisCount: 2,
                 crossAxisSpacing: 16.0,
                 mainAxisSpacing: 16.0,
-                childAspectRatio: 0.8,
+                childAspectRatio: 0.95, 
                 children: [
                   _buildButton(context, 'Ambiente & Bem-Estar Animal', Colors.pink.shade50),
                   _buildButton(context, 'Cultura', Colors.blue.shade50),
@@ -53,7 +97,8 @@ class CTypesView extends StatelessWidget {
           borderRadius: BorderRadius.circular(24.0),
           side: const BorderSide(color: borderColor, width: 1.0),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 24.0),
+        padding: const EdgeInsets.symmetric(vertical: 12.0), // Less vertical padding
+        elevation: 0,
       ),
       onPressed: () {
         onCategorySelected(category);
