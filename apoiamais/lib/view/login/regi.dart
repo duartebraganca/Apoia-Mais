@@ -3,7 +3,7 @@ import 'package:apoiamais/view/appBar.dart';
 import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 const Color kBackgroundColor = Color(0xFFF8F1E7);
 const Color kPrimaryColor = Color(0xFF601700);
@@ -112,7 +112,9 @@ class _RegisterPageState extends State<RegisterPage> {
     return _buildTextField(
       controller: _controllerName,
       hintText: 'Nome de Utilizador',
-      validator: (value) => value?.isEmpty ?? true ? 'Por favor insira o seu nome' : null,
+      validator:
+          (value) =>
+              value?.isEmpty ?? true ? 'Por favor insira o seu nome' : null,
     );
   }
 
@@ -150,7 +152,14 @@ class _RegisterPageState extends State<RegisterPage> {
       width: MediaQuery.of(context).size.width * 0.8,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
+        boxShadow: const [
+          BoxShadow(
+            color: kShadowColor,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: TextFormField(
         controller: _controllerPassword,
@@ -167,13 +176,15 @@ class _RegisterPageState extends State<RegisterPage> {
               _obscurePassword ? Icons.visibility : Icons.visibility_off,
               color: kHintTextColor,
             ),
-            onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+            onPressed:
+                () => setState(() => _obscurePassword = !_obscurePassword),
           ),
         ),
         style: _inputTextStyle(),
         validator: (value) {
           if (value?.isEmpty ?? true) return 'Por favor insira a password';
-          if (value!.length < 8) return 'Password deve ter pelo menos 8 caracteres';
+          if (value!.length < 8)
+            return 'Password deve ter pelo menos 8 caracteres';
           return null;
         },
       ),
@@ -199,13 +210,17 @@ class _RegisterPageState extends State<RegisterPage> {
           Theme(
             data: Theme.of(context).copyWith(
               checkboxTheme: CheckboxThemeData(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
                 side: const BorderSide(color: kPrimaryColor, width: 1.5),
               ),
             ),
             child: Checkbox(
               value: _agreeToTerms,
-              onChanged: (bool? value) => setState(() => _agreeToTerms = value ?? false),
+              onChanged:
+                  (bool? value) =>
+                      setState(() => _agreeToTerms = value ?? false),
               activeColor: kPrimaryColor,
             ),
           ),
@@ -218,12 +233,18 @@ class _RegisterPageState extends State<RegisterPage> {
                   TextSpan(text: 'Eu aceito os '),
                   TextSpan(
                     text: 'Termos de Serviço',
-                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   TextSpan(text: ' e a '),
                   TextSpan(
                     text: 'Política de Privacidade',
-                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ],
               ),
@@ -248,19 +269,20 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
         onPressed: (_isLoading || !_agreeToTerms) ? null : _handleRegister,
-        child: _isLoading
-            ? const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(kPrimaryColor),
-                strokeWidth: 2,
-              )
-            : Text(
-                'Registar',
-                style: GoogleFonts.sumana(
-                  fontSize: 20,
-                  color: _agreeToTerms ? kPrimaryColor : kHintTextColor,
-                  fontWeight: FontWeight.bold,
+        child:
+            _isLoading
+                ? const CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                  strokeWidth: 2,
+                )
+                : Text(
+                  'Registar',
+                  style: GoogleFonts.sumana(
+                    fontSize: 20,
+                    color: _agreeToTerms ? kPrimaryColor : kHintTextColor,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
       ),
     );
   }
@@ -277,7 +299,14 @@ class _RegisterPageState extends State<RegisterPage> {
       width: MediaQuery.of(context).size.width * 0.8,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
+        boxShadow: const [
+          BoxShadow(
+            color: kShadowColor,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: TextFormField(
         controller: controller,
@@ -330,17 +359,36 @@ class _RegisterPageState extends State<RegisterPage> {
     });
 
     try {
-      await authService.value.createAccount(
+      // Create the user account
+      final userCredential = await authService.value.createAccount(
         email: _controllerEmail.text,
         password: _controllerPassword.text,
       );
 
+      // Save user data to Firestore
+      final userId = userCredential.user?.uid;
+      if (userId != null) {
+        await FirebaseFirestore.instance.collection('user').doc(userId).set({
+          'name': _controllerName.text,
+          'age': _controllerAge.text,
+          'email': _controllerEmail.text,
+          'joinedDate': DateTime.now().toIso8601String(),
+          'badgesNumber': 0,
+          'events': 0,
+          'profilePictureUrl': '', // Add a default or empty profile picture URL
+          'location': 'Unknown', // Default location
+          'role': 'Volunteer', // Default role
+        });
+      }
+
+      // Navigate to the main app
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => MaterialApp(
-            home: Scaffold(appBar: SharedAppBar(), body: Nav()),
-          ),
+          builder:
+              (context) => MaterialApp(
+                home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+              ),
         ),
       );
     } catch (e) {

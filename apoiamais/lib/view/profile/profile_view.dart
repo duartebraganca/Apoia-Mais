@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:apoiamais/view/login/login.dart';
 import 'package:apoiamais/auth.dart';
+import 'package:intl/intl.dart';
 
 // Define colors at the top of the file
 const List<Color> badgeColors = [
@@ -15,20 +16,44 @@ const List<Color> badgeColors = [
   Colors.teal,
 ];
 
-class ProfileView extends StatelessWidget {
+class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
 
+  @override
+  State<ProfileView> createState() => _ProfileViewState();
+}
+
+class _ProfileViewState extends State<ProfileView> {
+  late Future<Map<String, dynamic>> _userDataFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _userDataFuture = fetchUserData();
+  }
+
   Future<Map<String, dynamic>> fetchUserData() async {
+    final userId = authService.value.currentUser?.uid;
+    if (userId == null) {
+      throw Exception('User not logged in');
+    }
+
     final doc =
-        await FirebaseFirestore.instance.collection('user').doc('userId').get();
+        await FirebaseFirestore.instance.collection('user').doc(userId).get();
     return doc.data() ?? {};
+  }
+
+  void _refreshUserData() {
+    setState(() {
+      _userDataFuture = fetchUserData();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: FutureBuilder<Map<String, dynamic>>(
-        future: fetchUserData(),
+        future: _userDataFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -37,18 +62,16 @@ class ProfileView extends StatelessWidget {
             return const Center(child: Text('Error loading data'));
           }
           final userData = snapshot.data!;
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildHeader(userData, context),
-                const SizedBox(height: 60),
-                _buildDivider(),
-                _buildOverviewSection(userData),
-                const SizedBox(height: 20),
-                _buildBadgesSection(userData['badges'] ?? []),
-              ],
-            ),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildHeader(userData, context),
+              const SizedBox(height: 60),
+              _buildDivider(),
+              _buildOverviewSection(userData),
+              const SizedBox(height: 20),
+              _buildBadgesSection(userData['badges'] ?? []),
+            ],
           );
         },
       ),
@@ -61,7 +84,7 @@ class ProfileView extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(height: 250, color: Colors.blue[100]),
+          Container(height: 243, color: Colors.blue[100]),
           Positioned(
             top: 180,
             child: Container(
@@ -79,11 +102,30 @@ class ProfileView extends StatelessWidget {
           Positioned(
             top: 130,
             left: 20,
-            child: CircleAvatar(
-              radius: 50,
-              backgroundImage: NetworkImage(
-                userData['profilePictureUrl'] ?? '',
-              ),
+            child: Stack(
+              children: [
+                CircleAvatar(
+                  radius: 50,
+                  backgroundImage: NetworkImage(
+                    (userData['profilePictureUrl'] != null &&
+                            userData['profilePictureUrl']!.isNotEmpty)
+                        ? userData['profilePictureUrl']
+                        : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGBeCYOVN4Uc-vRSsIL6tSd9ecfwLXWg2Pkg&s',
+                  ),
+                ),
+                Positioned(
+                  bottom: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: () => _showEditImageDialog(context),
+                    child: const CircleAvatar(
+                      radius: 15,
+                      backgroundColor: Colors.white,
+                      child: Icon(Icons.edit, size: 16, color: Colors.blue),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           Positioned(
@@ -161,6 +203,19 @@ class ProfileView extends StatelessWidget {
   }
 
   Widget _buildOverviewSection(Map<String, dynamic> userData) {
+    // Format the joinedDate
+    String formattedJoinedDate = 'N/A';
+    if (userData['joinedDate'] != null) {
+      try {
+        final DateTime joinedDate = DateTime.parse(userData['joinedDate']);
+        formattedJoinedDate = DateFormat(
+          'MMMM yyyy',
+        ).format(joinedDate); // e.g., "March 2025"
+      } catch (e) {
+        print('Error parsing joinedDate: $e');
+      }
+    }
+
     return Container(
       color: const Color(0xFFFEF7FF),
       child: Padding(
@@ -180,7 +235,7 @@ class ProfileView extends StatelessWidget {
                     children: [
                       _buildOverviewCard(
                         'Joined',
-                        userData['joinedDate'] ?? 'N/A',
+                        formattedJoinedDate, // Use the formatted date here
                       ),
                       const SizedBox(height: 10),
                       _buildOverviewCard(
@@ -311,6 +366,65 @@ class ProfileView extends StatelessWidget {
       );
     } on FirebaseAuthException catch (e) {
       print(e);
+    }
+  }
+
+  void _showEditImageDialog(BuildContext context) {
+    final TextEditingController urlController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Edit Profile Picture'),
+          content: TextField(
+            controller: urlController,
+            decoration: const InputDecoration(
+              labelText: 'Image URL',
+              hintText: 'Enter the new image URL',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () async {
+                final newUrl = urlController.text.trim();
+                if (newUrl.isNotEmpty) {
+                  await _updateProfilePictureUrl(newUrl, context);
+                  _refreshUserData(); // Refresh the user data
+                }
+                Navigator.of(dialogContext).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _updateProfilePictureUrl(
+    String newUrl,
+    BuildContext context,
+  ) async {
+    try {
+      final userId = authService.value.currentUser?.uid;
+      if (userId == null) throw Exception('User not logged in');
+
+      await FirebaseFirestore.instance.collection('user').doc(userId).update({
+        'profilePictureUrl': newUrl,
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profile picture updated successfully')),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to update profile picture: $e')),
+      );
     }
   }
 }
