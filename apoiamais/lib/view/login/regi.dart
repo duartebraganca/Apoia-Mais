@@ -4,16 +4,6 @@ import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
-const Color kBackgroundColor = Color(0xFFF8F1E7);
-const Color kPrimaryColor = Color(0xFF601700);
-const Color kSecondaryColor = Color(0xFFA76D60);
-const Color kTextColor = Color(0xFF6B6255);
-const Color kHintTextColor = Color(0xFFC2B39F);
-const Color kFillColor = Color(0xFFFCFAF7);
-const Color kBorderColor = Color(0xFFD9C9B4);
-const Color kShadowColor = Color(0x20601700);
-
 class RegisterPage extends StatefulWidget {
   final bool userType; // 'volunteer' or 'charity'
 
@@ -22,7 +12,6 @@ class RegisterPage extends StatefulWidget {
   @override
   State<RegisterPage> createState() => _RegisterPageState();
 }
-
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
@@ -35,6 +24,62 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _obscurePassword = true;
   bool _isLoading = false;
   bool _agreeToTerms = false;
+
+  Color get kBackgroundColor =>
+      !widget.userType
+          ? const Color(0xFFF3E6DE)
+          : const Color(0xFFE5ECF1); // Light clay vs misty blue
+  Color get kPrimaryColor =>
+      !widget.userType
+          ? const Color(0xFF8B2C25)
+          : const Color(0xFF1C3B5A); // Brick red vs navy
+  Color get kSecondaryColor =>
+      !widget.userType
+          ? const Color(0xFFB05745)
+          : const Color(0xFF4B647D); // Terracotta vs slate
+  Color get kTextColor =>
+      !widget.userType
+          ? const Color(0xFF4B3B30)
+          : const Color(0xFF37424F); // Charcoal brown vs graphite
+  Color get kHintTextColor =>
+      !widget.userType
+          ? const Color(0xFFA88F80)
+          : const Color(0xFF8A9BA8); // Tan vs dusty steel
+  Color get kFillColor =>
+      !widget.userType
+          ? const Color(0xFFF8F2EF)
+          : const Color(0xFFF1F5F8); // Warm ivory vs light blue-grey
+  Color get kBorderColor =>
+      !widget.userType
+          ? const Color(0xFFD1B5A9)
+          : const Color(0xFFB1C3D1); // Clay beige vs frost steel
+  Color get kShadowColor =>
+      !widget.userType
+          ? const Color(0x308B2C25)
+          : const Color(0x301C3B5A); // Transparent clay vs transparent navy
+
+  String? district;
+
+  final List<String> _districts = [
+    'Aveiro',
+    'Beja',
+    'Braga',
+    'Bragança',
+    'Castelo Branco',
+    'Coimbra',
+    'Évora',
+    'Faro',
+    'Guarda',
+    'Leiria',
+    'Lisboa',
+    'Portalegre',
+    'Porto',
+    'Santarém',
+    'Setúbal',
+    'Viana do Castelo',
+    'Vila Real',
+    'Viseu',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -53,14 +98,27 @@ class _RegisterPageState extends State<RegisterPage> {
                   const SizedBox(height: 20),
                   _buildTitle(),
                   const SizedBox(height: 32),
-                  _buildNameField(),
+                  _buildDistrictDropdown(),
                   const SizedBox(height: 16),
-                  if(widget.userType) _buildAgeField()
-                  else _buildEmailField(),
+                  widget.userType
+                      ? Center(
+                        child: SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.8,
+                          child: Row(
+                            children: [
+                              Expanded(flex: 1, child: _buildNameField()),
+                              const SizedBox(width: 16),
+                              Expanded(flex: 1, child: _buildAgeField()),
+                            ],
+                          ),
+                        ),
+                      )
+                      : _buildNameField(),
                   const SizedBox(height: 16),
                   _buildEmailField(),
                   const SizedBox(height: 16),
                   _buildPasswordField(),
+                  const SizedBox(height: 16),
                   _buildErrorMessage(),
                   _buildTermsCheckbox(),
                   const SizedBox(height: 10),
@@ -102,7 +160,10 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildTitle() {
-    return Text( widget.userType ? 'Criar Conta de Voluntario' : 'Criar Conta de Organização',
+    return Text(
+      widget.userType
+          ? 'Criar Conta de Voluntario'
+          : 'Criar Conta de Organização',
       style: GoogleFonts.sumana(
         fontSize: 30,
         color: kPrimaryColor,
@@ -114,8 +175,10 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildNameField() {
     return _buildTextField(
       controller: _controllerName,
-      hintText: widget.userType ? 'Nome': 'Nome da Organização',
-      validator: (value) => value?.isEmpty ?? true ? 'Por favor insira um Nome valido' : null,
+      hintText: widget.userType ? 'Nome' : 'Nome da Organização',
+      validator:
+          (value) =>
+              value?.isEmpty ?? true ? 'Por favor insira um Nome valido' : null,
     );
   }
 
@@ -127,7 +190,7 @@ class _RegisterPageState extends State<RegisterPage> {
       validator: (value) {
         if (value?.isEmpty ?? true) return 'Por favor insira a sua idade';
         final age = int.tryParse(value!);
-        if (age == null || age <= 13) return 'Idade inválida (deve ser > 12)';
+        if (age == null || age <= 13 || age >= 100) return 'Idade Invalida';
         return null;
       },
     );
@@ -153,7 +216,14 @@ class _RegisterPageState extends State<RegisterPage> {
       width: MediaQuery.of(context).size.width * 0.8,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+            color: kShadowColor,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: TextFormField(
         controller: _controllerPassword,
@@ -170,13 +240,16 @@ class _RegisterPageState extends State<RegisterPage> {
               _obscurePassword ? Icons.visibility : Icons.visibility_off,
               color: kHintTextColor,
             ),
-            onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+            onPressed:
+                () => setState(() => _obscurePassword = !_obscurePassword),
           ),
         ),
         style: _inputTextStyle(),
         validator: (value) {
           if (value?.isEmpty ?? true) return 'Por favor insira a password';
-          if (value!.length < 8) return 'Password deve ter pelo menos 8 caracteres';
+          if (value!.length < 8) {
+            return 'Password deve ter pelo menos 8 caracteres';
+          }
           return null;
         },
       ),
@@ -202,13 +275,17 @@ class _RegisterPageState extends State<RegisterPage> {
           Theme(
             data: Theme.of(context).copyWith(
               checkboxTheme: CheckboxThemeData(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                side: const BorderSide(color: kPrimaryColor, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                side: BorderSide(color: kPrimaryColor, width: 1.5),
               ),
             ),
             child: Checkbox(
               value: _agreeToTerms,
-              onChanged: (bool? value) => setState(() => _agreeToTerms = value ?? false),
+              onChanged:
+                  (bool? value) =>
+                      setState(() => _agreeToTerms = value ?? false),
               activeColor: kPrimaryColor,
             ),
           ),
@@ -221,12 +298,18 @@ class _RegisterPageState extends State<RegisterPage> {
                   TextSpan(text: 'Eu aceito os '),
                   TextSpan(
                     text: 'Termos de Serviço',
-                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   TextSpan(text: ' e a '),
                   TextSpan(
                     text: 'Política de Privacidade',
-                    style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ],
               ),
@@ -247,28 +330,27 @@ class _RegisterPageState extends State<RegisterPage> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: kBorderColor, width: 3),
+            side: BorderSide(color: kBorderColor, width: 3),
           ),
         ),
         onPressed: (_isLoading || !_agreeToTerms) ? null : _handleRegister,
-        child: _isLoading
-            ? const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(kPrimaryColor),
-                strokeWidth: 2,
-              )
-            : Text(
-                'Registar',
-                style: GoogleFonts.sumana(
-                  fontSize: 20,
-                  color: _agreeToTerms ? kPrimaryColor : kHintTextColor,
-                  fontWeight: FontWeight.bold,
+        child:
+            _isLoading
+                ? CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(kPrimaryColor),
+                  strokeWidth: 2,
+                )
+                : Text(
+                  'Registar',
+                  style: GoogleFonts.sumana(
+                    fontSize: 20,
+                    color: _agreeToTerms ? kPrimaryColor : kHintTextColor,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
       ),
     );
   }
-
-  // --- Helper Methods ---
 
   Widget _buildTextField({
     required TextEditingController controller,
@@ -280,7 +362,14 @@ class _RegisterPageState extends State<RegisterPage> {
       width: MediaQuery.of(context).size.width * 0.8,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: kShadowColor, spreadRadius: 2, blurRadius: 5, offset: Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+            color: kShadowColor,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: TextFormField(
         controller: controller,
@@ -325,7 +414,12 @@ class _RegisterPageState extends State<RegisterPage> {
   // --- Logic Methods ---
 
   Future<void> _handleRegister() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate() || district == null) {
+      setState(() {
+        errorMessage = "Formulário Invalido";
+      });
+      return;
+    }
 
     setState(() {
       _isLoading = true;
@@ -341,9 +435,10 @@ class _RegisterPageState extends State<RegisterPage> {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => MaterialApp(
-            home: Scaffold(appBar: SharedAppBar(), body: Nav()),
-          ),
+          builder:
+              (context) => MaterialApp(
+                home: Scaffold(appBar: SharedAppBar(), body: Nav()),
+              ),
         ),
       );
     } catch (e) {
@@ -351,5 +446,48 @@ class _RegisterPageState extends State<RegisterPage> {
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  Widget _buildDistrictDropdown() {
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.8,
+      height: 60, // Matches the approximate height of TextFormField
+      decoration: BoxDecoration(
+        color: kFillColor,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: kShadowColor,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      alignment: Alignment.center,
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: district,
+          isExpanded: true,
+          icon: Icon(Icons.arrow_drop_down, color: kPrimaryColor),
+          dropdownColor: kFillColor,
+          hint: Text('Seleciona um distrito', style: _hintTextStyle()),
+          style: _hintTextStyle(),
+          items:
+              _districts.map((String district) {
+                return DropdownMenuItem<String>(
+                  value: district,
+                  child: Text(district, style: _inputTextStyle()),
+                );
+              }).toList(),
+          onChanged: (value) {
+            setState(() {
+              district = value!;
+            });
+          },
+        ),
+      ),
+    );
   }
 }

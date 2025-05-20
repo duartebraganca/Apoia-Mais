@@ -1,5 +1,4 @@
 import 'package:apoiamais/view/appBar.dart';
-import 'package:apoiamais/view/explore/explore_view.dart';
 import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
