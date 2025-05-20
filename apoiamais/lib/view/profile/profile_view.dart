@@ -16,6 +16,109 @@ const List<Color> badgeColors = [
   Colors.teal,
 ];
 
+final List<Map<String, dynamic>> achievements = [
+  {
+    'name': '6-Month Veteran',
+    'description': 'Registered for more than 6 months',
+    'condition': (userData) {
+      try {
+        final joinedDate = DateTime.parse(userData['joinedDate']);
+        return DateTime.now().difference(joinedDate).inDays >= 180;
+      } catch (e) {
+        print('Error parsing joinedDate: $e');
+        return false;
+      }
+    },
+  },
+  {
+    'name': '1-Year Veteran',
+    'description': 'Registered for more than 1 year',
+    'condition': (userData) {
+      final joinedDate = DateTime.parse(userData['joinedDate']);
+      return DateTime.now().difference(joinedDate).inDays >= 365;
+    },
+  },
+  {
+    'name': 'Event Enthusiast',
+    'description': 'Participated in more than 5 events',
+    'condition': (userData) => userData['events'] >= 5, // No parsing needed
+  },
+  {
+    'name': 'Profile Updater',
+    'description': 'Updated your profile picture',
+    'condition': (userData) => userData['profilePictureUpdated'] == true,
+  },
+];
+
+List<String> getUnlockedAchievements(Map<String, dynamic> userData) {
+  return achievements
+      .where((achievement) => achievement['condition'](userData))
+      .map<String>((achievement) => achievement['name'] as String)
+      .toList();
+}
+
+Future<Map<String, dynamic>> fetchUserData() async {
+  final userId = authService.value.currentUser?.uid;
+  if (userId == null) {
+    throw Exception('User not logged in');
+  }
+
+  final doc =
+      await FirebaseFirestore.instance.collection('user').doc(userId).get();
+  return doc.data() ?? {};
+}
+
+Future<void> updateAchievements(
+  String userId,
+  List<String> unlockedAchievements,
+) async {
+  try {
+    final docRef = FirebaseFirestore.instance.collection('user').doc(userId);
+
+    // Obter os achievements atuais do Firebase
+    final doc = await docRef.get();
+    final currentAchievements = List<String>.from(doc.data()?['badges'] ?? []);
+
+    // Adicionar novos achievements
+    final newAchievements =
+        unlockedAchievements
+            .where((achievement) => !currentAchievements.contains(achievement))
+            .toList();
+
+    if (newAchievements.isNotEmpty) {
+      await docRef.update({'badges': FieldValue.arrayUnion(newAchievements)});
+    }
+  } catch (e) {
+    print('Erro ao atualizar achievements: $e');
+  }
+}
+
+void notifyNewAchievement(BuildContext context, String achievementName) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        'Congratulations! You unlocked the "$achievementName" achievement!',
+      ),
+    ),
+  );
+}
+
+void onUserAction(BuildContext context, Map<String, dynamic> userData) async {
+  final userId = authService.value.currentUser?.uid;
+  if (userId == null) return;
+
+  // Verificar novos achievements
+  final unlockedAchievements = getUnlockedAchievements(userData);
+
+  // Atualizar no Firebase
+  await updateAchievements(userId, unlockedAchievements);
+
+  // Notificar o usuário
+  for (final achievement in unlockedAchievements) {
+    notifyNewAchievement(context, achievement);
+  }
+}
+
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
 
@@ -30,17 +133,6 @@ class _ProfileViewState extends State<ProfileView> {
   void initState() {
     super.initState();
     _userDataFuture = fetchUserData();
-  }
-
-  Future<Map<String, dynamic>> fetchUserData() async {
-    final userId = authService.value.currentUser?.uid;
-    if (userId == null) {
-      throw Exception('User not logged in');
-    }
-
-    final doc =
-        await FirebaseFirestore.instance.collection('user').doc(userId).get();
-    return doc.data() ?? {};
   }
 
   void _refreshUserData() {
@@ -62,16 +154,30 @@ class _ProfileViewState extends State<ProfileView> {
             return const Center(child: Text('Error loading data'));
           }
           final userData = snapshot.data!;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildHeader(userData, context),
-              const SizedBox(height: 60),
-              _buildDivider(),
-              _buildOverviewSection(userData),
-              const SizedBox(height: 20),
-              _buildBadgesSection(userData['badges'] ?? []),
-            ],
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildHeader(userData, context),
+                const SizedBox(height: 60),
+                _buildDivider(),
+                _buildOverviewSection(userData),
+                const SizedBox(height: 20),
+                _buildBadgesSection(userData['badges'] ?? []),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () async {
+                    await participateInEvent();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('You participated in an event!'),
+                      ),
+                    );
+                  },
+                  child: const Text('Participate in Event'),
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -240,7 +346,7 @@ class _ProfileViewState extends State<ProfileView> {
                       const SizedBox(height: 10),
                       _buildOverviewCard(
                         'Earned',
-                        '${userData['badgesNumber'] ?? 0} badges',
+                        '${(userData['badges'] as List<dynamic>).length} badges',
                       ),
                     ],
                   ),
@@ -369,6 +475,24 @@ class _ProfileViewState extends State<ProfileView> {
     }
   }
 
+  Future<void> participateInEvent() async {
+    final userId = authService.value.currentUser?.uid;
+    if (userId == null) throw Exception('User not logged in');
+
+    final docRef = FirebaseFirestore.instance.collection('user').doc(userId);
+
+    // Incrementar o número de eventos
+    await docRef.update({'events': FieldValue.increment(1)});
+
+    // Verificar achievements
+    final userData = await fetchUserData();
+    final unlockedAchievements = getUnlockedAchievements(userData);
+    await updateAchievements(userId, unlockedAchievements);
+
+    // Refresh the user data to update the UI
+    _refreshUserData();
+  }
+
   void _showEditImageDialog(BuildContext context) {
     final TextEditingController urlController = TextEditingController();
 
@@ -394,7 +518,6 @@ class _ProfileViewState extends State<ProfileView> {
                 final newUrl = urlController.text.trim();
                 if (newUrl.isNotEmpty) {
                   await _updateProfilePictureUrl(newUrl, context);
-                  _refreshUserData(); // Refresh the user data
                 }
                 Navigator.of(dialogContext).pop();
               },
@@ -416,7 +539,16 @@ class _ProfileViewState extends State<ProfileView> {
 
       await FirebaseFirestore.instance.collection('user').doc(userId).update({
         'profilePictureUrl': newUrl,
+        'profilePictureUpdated': true, // Marca que a foto foi atualizada
       });
+
+      // Verificar achievements
+      final userData = await fetchUserData();
+      final unlockedAchievements = getUnlockedAchievements(userData);
+      await updateAchievements(userId, unlockedAchievements);
+
+      // Refresh the user data to update the UI
+      _refreshUserData();
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Profile picture updated successfully')),
