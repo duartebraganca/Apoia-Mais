@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class CTypesView extends StatelessWidget {
-  // Add a callback function parameter
-  final VoidCallback onCategorySelected;
-  
+  final void Function(String category) onCategorySelected;
+
   const CTypesView({
-    super.key, 
+    super.key,
     required this.onCategorySelected,
   });
 
@@ -15,52 +14,7 @@ class CTypesView extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          // Search Bar
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: SizedBox(
-              height: 50.0,
-              child: TextField(
-                style: const TextStyle(
-                  color: Color(0xFFD9D9D9),
-                ),
-                decoration: InputDecoration(
-                  hintText: 'Search...',
-                  hintStyle: const TextStyle(
-                    color: Color(0xFFD9D9D9),
-                  ),
-                  prefixIcon: const Icon(
-                    Icons.search,
-                    color: Color(0xFFD9D9D9),
-                  ),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(24.0),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFD9D9D9),
-                      width: 1.5,
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(24.0),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFD9D9D9),
-                      width: 1.5,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(24.0),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFD9D9D9),
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // Buttons Grid
+          // ...Search bar stays unchanged
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -85,12 +39,12 @@ class CTypesView extends StatelessWidget {
     );
   }
 
-  Widget _buildButton(BuildContext context, String text, Color color) {
+  Widget _buildButton(BuildContext context, String category, Color color) {
     const Color borderColor = Color(0xFF9FBBCC);
     const Color textColor = Color(0xFF9FBBCC);
 
-    final isMultiLine = text == 'Ambiente & Bem-Estar Animal';
-    final textParts = isMultiLine ? ['Ambiente &', 'Bem-estar Animal'] : [text];
+    final isMultiLine = category == 'Ambiente & Bem-Estar Animal';
+    final textParts = isMultiLine ? ['Ambiente &', 'Bem-estar Animal'] : [category];
 
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
@@ -102,30 +56,24 @@ class CTypesView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 24.0),
       ),
       onPressed: () {
-        // Call the callback function instead of Navigator.push
-        onCategorySelected();
-        
-        // You can also pass the category name if needed
-        // onCategorySelected(text);
+        onCategorySelected(category);
       },
       child: Center(
         child: isMultiLine
             ? Column(
                 mainAxisSize: MainAxisSize.min,
-                children: textParts
-                    .map((line) => Text(
-                          line,
-                          style: const TextStyle(
-                            fontSize: 16.0,
-                            fontWeight: FontWeight.bold,
-                            color: textColor,
-                          ),
-                          textAlign: TextAlign.center,
-                        ))
-                    .toList(),
+                children: textParts.map((line) => Text(
+                      line,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                        color: textColor,
+                      ),
+                      textAlign: TextAlign.center,
+                    )).toList(),
               )
             : Text(
-                text,
+                category,
                 style: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,

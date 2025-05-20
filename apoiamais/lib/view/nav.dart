@@ -13,28 +13,28 @@ class Nav extends StatefulWidget {
 
 class _NavState extends State<Nav> {
   int currentIndex = 0;
+
+  // State for switching between CTypesView and ExploreView
+  bool showExplore = false;
+  String selectedCategory = '';
+
+  void navigateToExplore(String category) {
+    setState(() {
+      selectedCategory = category;
+      showExplore = true;
+    });
+  }
+
+  void navigateToCategories() {
+    setState(() {
+      showExplore = false;
+    });
+  }
   
   // Add a controller for the explore section
   final PageController exploreController = PageController(initialPage: 0);
   bool showingExploreView = false;
 
-  // Add a method to navigate to ExploreView
-  void navigateToExplore() {
-    if (!showingExploreView) {
-      setState(() {
-        showingExploreView = true;
-      });
-    }
-  }
-  
-  // Add a method to go back to CTypesView
-  void navigateToCategories() {
-    if (showingExploreView) {
-      setState(() {
-        showingExploreView = false;
-      });
-    }
-  }
 
   @override
   void dispose() {
@@ -71,10 +71,15 @@ class _NavState extends State<Nav> {
       body: IndexedStack(
         index: currentIndex,
         children: <Widget>[
-          // Explore tab content
-          showingExploreView 
-              ? ExploreView(onBackPressed: navigateToCategories) 
-              : CTypesView(onCategorySelected: navigateToExplore),
+          // Explore tab
+          showExplore
+              ? ExploreView(
+                  selectedCategory: selectedCategory,
+                  onBackPressed: navigateToCategories,
+                )
+              : CTypesView(
+                  onCategorySelected: navigateToExplore,
+                ),
           // Events tab
           const EventsView(),
           // Profile tab
