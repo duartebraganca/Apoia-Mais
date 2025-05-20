@@ -73,7 +73,7 @@ Widget _buildCharityButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterPage()),
+          MaterialPageRoute(builder: (context) => RegisterPage(userType: false,)),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -104,7 +104,7 @@ Widget _buildVolunteerButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterPage()),
+          MaterialPageRoute(builder: (context) => RegisterPage(userType: true,)),
         );
       },
       style: ElevatedButton.styleFrom(

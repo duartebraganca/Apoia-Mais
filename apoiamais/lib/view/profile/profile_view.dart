@@ -346,7 +346,7 @@ class _ProfileViewState extends State<ProfileView> {
                       const SizedBox(height: 10),
                       _buildOverviewCard(
                         'Earned',
-                        '${(userData['badges'] as List<dynamic>).length} badges',
+                        '${(userData['badges'] as List<dynamic>? ?? []).length} badges',
                       ),
                     ],
                   ),
