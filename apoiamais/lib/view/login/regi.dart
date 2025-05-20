@@ -15,11 +15,14 @@ const Color kBorderColor = Color(0xFFD9C9B4);
 const Color kShadowColor = Color(0x20601700);
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
+  final bool userType; // 'volunteer' or 'charity'
+
+  const RegisterPage({super.key, required this.userType});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
 }
+
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
@@ -52,7 +55,8 @@ class _RegisterPageState extends State<RegisterPage> {
                   const SizedBox(height: 32),
                   _buildNameField(),
                   const SizedBox(height: 16),
-                  _buildAgeField(),
+                  if(widget.userType) _buildAgeField()
+                  else _buildEmailField(),
                   const SizedBox(height: 16),
                   _buildEmailField(),
                   const SizedBox(height: 16),
@@ -98,8 +102,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildTitle() {
-    return Text(
-      'Criar Conta',
+    return Text( widget.userType ? 'Criar Conta de Voluntario' : 'Criar Conta de Organização',
       style: GoogleFonts.sumana(
         fontSize: 30,
         color: kPrimaryColor,
@@ -111,8 +114,8 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildNameField() {
     return _buildTextField(
       controller: _controllerName,
-      hintText: 'Nome de Utilizador',
-      validator: (value) => value?.isEmpty ?? true ? 'Por favor insira o seu nome' : null,
+      hintText: widget.userType ? 'Nome': 'Nome da Organização',
+      validator: (value) => value?.isEmpty ?? true ? 'Por favor insira um Nome valido' : null,
     );
   }
 
