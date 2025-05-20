@@ -56,7 +56,7 @@ class _EventsViewState extends State<EventsView> {
     children: [
       const SizedBox(height: 16),
       Text(
-        'Today in $_selectedDistrict',
+        'Soon in $_selectedDistrict',
         style: const TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
@@ -106,7 +106,10 @@ class _EventsViewState extends State<EventsView> {
                         event['imageUrl'],
                         event['time'],
                         event['description'],
+                        event['upvotes'],    // Additional field from Firebase
+                        event['location'], // Additional field from Firebase
                       );
+                      
                     },
                     layout: SwiperLayout.STACK,
                     itemWidth: MediaQuery.of(context).size.width * 0.85, // Adjusted width
@@ -146,6 +149,8 @@ class _EventsViewState extends State<EventsView> {
   String imageUrl,
   String time,
   String description,
+  int upvotes,
+  String location,
 ) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 8),
