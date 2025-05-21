@@ -54,7 +54,7 @@ class RegisterTypePage extends StatelessWidget {
                     children: [
                       SizedBox(
                         child: Text(
-                          'Toda a ajuda\nnas tuas mãos.',
+                          'Todo o apoio\nnas tuas mãos.',
                           textAlign: TextAlign.left,
                           style: GoogleFonts.sumana(
                             fontSize: 45,
