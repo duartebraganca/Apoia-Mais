@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class CTypesView extends StatelessWidget {
-  // Add a callback function parameter
-  final VoidCallback onCategorySelected;
-  
+  final void Function(String category) onCategorySelected;
+
   const CTypesView({
-    super.key, 
+    super.key,
     required this.onCategorySelected,
   });
 
@@ -25,7 +24,7 @@ class CTypesView extends StatelessWidget {
                   color: Color(0xFFD9D9D9),
                 ),
                 decoration: InputDecoration(
-                  hintText: 'Search...',
+                  hintText: 'Search for a charity',
                   hintStyle: const TextStyle(
                     color: Color(0xFFD9D9D9),
                   ),
@@ -60,7 +59,6 @@ class CTypesView extends StatelessWidget {
               ),
             ),
           ),
-          // Buttons Grid
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -68,7 +66,7 @@ class CTypesView extends StatelessWidget {
                 crossAxisCount: 2,
                 crossAxisSpacing: 16.0,
                 mainAxisSpacing: 16.0,
-                childAspectRatio: 0.8,
+                childAspectRatio: 0.95, 
                 children: [
                   _buildButton(context, 'Ambiente & Bem-Estar Animal', Colors.pink.shade50),
                   _buildButton(context, 'Cultura', Colors.blue.shade50),
@@ -85,12 +83,12 @@ class CTypesView extends StatelessWidget {
     );
   }
 
-  Widget _buildButton(BuildContext context, String text, Color color) {
+  Widget _buildButton(BuildContext context, String category, Color color) {
     const Color borderColor = Color(0xFF9FBBCC);
     const Color textColor = Color(0xFF9FBBCC);
 
-    final isMultiLine = text == 'Ambiente & Bem-Estar Animal';
-    final textParts = isMultiLine ? ['Ambiente &', 'Bem-estar Animal'] : [text];
+    final isMultiLine = category == 'Ambiente & Bem-Estar Animal';
+    final textParts = isMultiLine ? ['Ambiente &', 'Bem-estar Animal'] : [category];
 
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
@@ -99,33 +97,28 @@ class CTypesView extends StatelessWidget {
           borderRadius: BorderRadius.circular(24.0),
           side: const BorderSide(color: borderColor, width: 1.0),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 24.0),
+        padding: const EdgeInsets.symmetric(vertical: 12.0), // Less vertical padding
+        elevation: 0,
       ),
       onPressed: () {
-        // Call the callback function instead of Navigator.push
-        onCategorySelected();
-        
-        // You can also pass the category name if needed
-        // onCategorySelected(text);
+        onCategorySelected(category);
       },
       child: Center(
         child: isMultiLine
             ? Column(
                 mainAxisSize: MainAxisSize.min,
-                children: textParts
-                    .map((line) => Text(
-                          line,
-                          style: const TextStyle(
-                            fontSize: 16.0,
-                            fontWeight: FontWeight.bold,
-                            color: textColor,
-                          ),
-                          textAlign: TextAlign.center,
-                        ))
-                    .toList(),
+                children: textParts.map((line) => Text(
+                      line,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                        color: textColor,
+                      ),
+                      textAlign: TextAlign.center,
+                    )).toList(),
               )
             : Text(
-                text,
+                category,
                 style: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,
