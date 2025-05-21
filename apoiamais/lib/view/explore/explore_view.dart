@@ -71,6 +71,7 @@ class _ExploreViewState extends State<ExploreView> {
         return false; // Prevent default pop
       },
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.transparent, // Transparent background
           elevation: 0,
@@ -135,9 +136,9 @@ class _ExploreViewState extends State<ExploreView> {
                                             .toString()
                                             .toUpperCase(),
                                         style: GoogleFonts.bebasNeue(
-                                          fontSize: 24.0,
+                                          fontSize: 28.0,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.black.withOpacity(0.6),
+                                          color: Colors.black.withOpacity(0.5),
                                         ),
                                       ),
                                       if ((charity['name'] ?? '')
@@ -158,9 +159,9 @@ class _ExploreViewState extends State<ExploreView> {
                                             .toString()
                                             .toUpperCase(),
                                         style: GoogleFonts.bebasNeue(
-                                          fontSize: 24.0,
+                                          fontSize: 28.0,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.black.withOpacity(0.6),
+                                          color: Colors.black.withOpacity(0.5),
                                         ),
                                       ),
                                     ],
@@ -185,34 +186,36 @@ class _ExploreViewState extends State<ExploreView> {
                           decoration: BoxDecoration(
                             color: const Color(0xFFF9F9F9),
                             borderRadius: BorderRadius.circular(20.0),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 8,
-                                offset: Offset(0, 4),
-                              ),
-                            ],
+                            border: Border.all(
+                              color: const Color(0xFFD9D9D9),
+                              width: 0.7,
+                            ),
                           ),
                           padding: const EdgeInsets.all(16.0),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12.0),
+                              // Make the image larger and circular
+                              ClipOval(
                                 child: Image.network(
                                   charity['imageUrl'] ?? '',
-                                  width: 70,
-                                  height: 70,
+                                  width: 90, // Larger size
+                                  height: 90,
                                   fit: BoxFit.cover,
                                   errorBuilder:
-                                      (context, error, stackTrace) =>
-                                          const Icon(
-                                            Icons.broken_image,
-                                            size: 70,
-                                          ),
+                                      (context, error, stackTrace) => Container(
+                                        width: 90,
+                                        height: 90,
+                                        color: Colors.grey[300],
+                                        child: const Icon(
+                                          Icons.broken_image,
+                                          size: 48, // Larger icon
+                                          color: Colors.grey,
+                                        ),
+                                      ),
                                 ),
                               ),
-                              const SizedBox(width: 16.0),
+                              const SizedBox(width: 14.0),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,7 +223,7 @@ class _ExploreViewState extends State<ExploreView> {
                                     Text(
                                       charity['description'] ?? '',
                                       style: GoogleFonts.poppins(
-                                        fontSize: 14.0,
+                                        fontSize: 13.0,
                                         color: Colors.black.withOpacity(0.6),
                                       ),
                                       maxLines: 3,
@@ -231,7 +234,8 @@ class _ExploreViewState extends State<ExploreView> {
                                       children: [
                                         Icon(
                                           Icons.location_on,
-                                          size: 16,
+                                          size:
+                                              20, // Slightly larger location icon
                                           color: Color(0xFF64C8D8),
                                         ),
                                         const SizedBox(width: 4),
