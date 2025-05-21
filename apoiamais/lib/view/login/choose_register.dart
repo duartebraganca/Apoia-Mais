@@ -1,4 +1,5 @@
 import 'package:apoiamais/view/login/regi.dart';
+import 'package:apoiamais/view/login/login.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 //import 'charity/charity_register_page.dart';
@@ -106,10 +107,29 @@ class RegisterTypePage extends StatelessWidget {
                           ),
                         ],
                       ),
-                    ],
+                      SizedBox(height: 8),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LoginPage(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          'Já tens conta? Inicia sessão!',
+                          style: GoogleFonts.sumana(
+                            fontSize: 16,
+                            color: Colors.white,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ),
+                    ]
                   ),
-              )
-            ),
+                ),
+              ),
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
