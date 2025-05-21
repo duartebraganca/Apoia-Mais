@@ -101,18 +101,25 @@ class _ExploreViewState extends State<ExploreView> {
                   ),
                 )
                 : ListView.builder(
-                  padding: const EdgeInsets.all(14.0),
+                  padding: const EdgeInsets.only(
+                    left: 30.0,
+                    right: 30.0,
+                    top:
+                        4.0, // Reduced top padding to bring cards closer to the top
+                    bottom: 14.0,
+                  ),
                   itemCount: charities.length,
                   itemBuilder: (context, index) {
                     final charity = charities[index];
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 20),
+                        // Remove or reduce the vertical space above the name/sigla
+                        // const SizedBox(height: 20), // <-- Remove or reduce this line
                         Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0,
-                          ), // Match card content
+                            horizontal: 2.0,
+                          ), // Less horizontal padding
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -130,9 +137,7 @@ class _ExploreViewState extends State<ExploreView> {
                                         style: GoogleFonts.bebasNeue(
                                           fontSize: 24.0,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.black.withOpacity(
-                                            0.6,
-                                          ), // Use the same gray as description
+                                          color: Colors.black.withOpacity(0.6),
                                         ),
                                       ),
                                       if ((charity['name'] ?? '')
@@ -155,9 +160,7 @@ class _ExploreViewState extends State<ExploreView> {
                                         style: GoogleFonts.bebasNeue(
                                           fontSize: 24.0,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.black.withOpacity(
-                                            0.6,
-                                          ), // Use the same gray as description
+                                          color: Colors.black.withOpacity(0.6),
                                         ),
                                       ),
                                     ],
@@ -169,9 +172,7 @@ class _ExploreViewState extends State<ExploreView> {
                                   charity['isFavorited']
                                       ? Icons.favorite
                                       : Icons.favorite_border,
-                                  color: const Color(
-                                    0xFF64C8D8,
-                                  ), // Always use the blue color for both filled and border
+                                  color: const Color(0xFF64C8D8),
                                 ),
                                 onPressed: () => toggleFavorite(index),
                               ),
@@ -182,9 +183,7 @@ class _ExploreViewState extends State<ExploreView> {
                         Container(
                           margin: const EdgeInsets.only(bottom: 16.0),
                           decoration: BoxDecoration(
-                            color: const Color(
-                              0xFFF9F9F9,
-                            ), // light grey background
+                            color: const Color(0xFFF9F9F9),
                             borderRadius: BorderRadius.circular(20.0),
                             boxShadow: [
                               BoxShadow(
