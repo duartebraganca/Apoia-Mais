@@ -46,65 +46,69 @@ class RegisterTypePage extends StatelessWidget {
             ),
 
             Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    child: Text(
-                      'Toda a ajuda\nnas tuas mãos.',
-                      textAlign: TextAlign.left,
-                      style: GoogleFonts.sumana(
-                        fontSize: 45,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 20),
-                  SizedBox(
-                    child: Text(
-                      'Como queres ajudar?',
-                      style: GoogleFonts.sumana(
-                        fontSize: 20,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                  Column(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 150.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(height: 16),
-                      _styledButton(
-                        "Sou voluntário!",
-                        const Color(0xFF4A5759),
-                        () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => RegisterPage(userType: true),
-                            ),
-                          );
-                        },
+                      SizedBox(
+                        child: Text(
+                          'Toda a ajuda\nnas tuas mãos.',
+                          textAlign: TextAlign.left,
+                          style: GoogleFonts.sumana(
+                            fontSize: 45,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                            height: 1.0,
+                          ),
+                        ),
                       ),
-                      SizedBox(height: 10),
-                      _styledButton(
-                        "Sou uma organização!",
-                        const Color(0xff7E4029),
-                        () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => RegisterPage(userType: false),
-                            ),
-                          );
-                        },
+                      SizedBox(height: 50),
+                      SizedBox(
+                        child: Text(
+                          'Como queres ajudar?',
+                          style: GoogleFonts.sumana(
+                            fontSize: 20,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                      Column(
+                        children: [
+                          SizedBox(height: 16),
+                          _styledButton(
+                            "Sou voluntário!",
+                            const Color(0xFF4A5759),
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => RegisterPage(userType: true),
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(height: 10),
+                          _styledButton(
+                            "Sou uma organização!",
+                            const Color(0xff7E4029),
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => RegisterPage(userType: false),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+              )
             ),
             Align(
               alignment: Alignment.bottomCenter,
