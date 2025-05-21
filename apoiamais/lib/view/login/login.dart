@@ -164,7 +164,7 @@ class _LoginPageState extends State<LoginPage> {
         decoration: InputDecoration(
           filled: true,
           fillColor: formFillColor,
-          hintText: 'Nome de Utilizador',
+          hintText: 'E-mail',
           hintStyle: GoogleFonts.sumana(
             fontSize: 20,
             color: lightTextColor,

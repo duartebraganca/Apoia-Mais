@@ -12,7 +12,7 @@ class Nav extends StatefulWidget {
 }
 
 class _NavState extends State<Nav> {
-  int currentIndex = 0;
+  int currentIndex = 1;
 
   // State for switching between CTypesView and ExploreView
   bool showExplore = false;

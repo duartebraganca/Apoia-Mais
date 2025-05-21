@@ -172,7 +172,7 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildTitle() {
     return Text(
       widget.userType
-          ? 'Criar Conta de Voluntario'
+          ? 'Criar Conta de Voluntário'
           : 'Criar Conta de Organização',
       style: GoogleFonts.sumana(
         fontSize: 30,

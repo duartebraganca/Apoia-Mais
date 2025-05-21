@@ -1,5 +1,6 @@
 import 'package:apoiamais/auth.dart';
 import 'package:apoiamais/view/appBar.dart';
+import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:apoiamais/view/login/login.dart';
 import 'package:apoiamais/view/nav.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class AuthLayout extends StatelessWidget {
             if (snapshot.hasData) {
               widget =  MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
             } else {
-              widget = const LoginPage();
+              widget = const RegisterTypePage();
             }
             return widget;
           },
