@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:apoiamais/view/login/auth_layout.dart';
+import 'package:apoiamais/view/login/choose_register.dart';
 import 'package:apoiamais/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -14,6 +14,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: AuthLayout());
+    return MaterialApp(home: RegisterTypePage());
   }
 }

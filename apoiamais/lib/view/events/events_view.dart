@@ -370,7 +370,7 @@ Widget _buildMapImage() {
   return Stack(
     children: [
       Image.asset(
-        'lib/assets/images/map_placeholder.png',
+        '../assets/images/map_placeholder.png',
         width: double.infinity,
         height: double.infinity,
         fit: BoxFit.cover,
