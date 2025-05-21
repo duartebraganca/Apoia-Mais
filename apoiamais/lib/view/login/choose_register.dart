@@ -10,7 +10,7 @@ class RegisterTypePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F1E7),
+      backgroundColor: const Color(0xFF4A5759), // A slate-gray background
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Stack(
@@ -21,10 +21,11 @@ class RegisterTypePage extends StatelessWidget {
                 children: [
                   SizedBox(
                     child: Text(
-                      'Apoia causas.\nConecta corações.',
+                      'Toda a ajuda\nnas tuas mãos.',
+                      textAlign: TextAlign.left,
                       style: GoogleFonts.sumana(
-                        fontSize: 40,
-                        color: Color(0xFF601700),
+                        fontSize: 45,
+                        color: Colors.white,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -35,7 +36,7 @@ class RegisterTypePage extends StatelessWidget {
                       'Como queres ajudar?',
                       style: GoogleFonts.sumana(
                         fontSize: 20,
-                        color: Color(0xFF6B6255),
+                        color: Colors.white,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -43,9 +44,33 @@ class RegisterTypePage extends StatelessWidget {
                   Column(
                     children: [
                       SizedBox(height: 16),
-                      _buildVolunteerButton(context),
+                      _styledButton(
+                        "Sou voluntário!",
+                        const Color(0xFF4A5759),
+                        () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => RegisterPage(userType: true),
+                            ),
+                          );
+                        },
+                      ),
                       SizedBox(height: 10),
-                      _buildCharityButton(context),
+                      _styledButton(
+                        "Sou uma organização!",
+                        const Color(0xff7E4029),
+                        () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => RegisterPage(userType: false),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                 ],
@@ -73,7 +98,9 @@ Widget _buildCharityButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterPage(userType: false,)),
+          MaterialPageRoute(
+            builder: (context) => RegisterPage(userType: false),
+          ),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -104,7 +131,7 @@ Widget _buildVolunteerButton(BuildContext context) {
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RegisterPage(userType: true,)),
+          MaterialPageRoute(builder: (context) => RegisterPage(userType: true)),
         );
       },
       style: ElevatedButton.styleFrom(
@@ -134,20 +161,43 @@ Widget _buildRedLogo() {
         TextSpan(
           text: 'Apoia',
           style: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFFA76D60),
-            fontWeight: FontWeight.w100,
+            fontSize: 18,
+            color: Colors.white70,
+            fontWeight: FontWeight.w300,
           ),
         ),
         TextSpan(
           text: '+',
           style: GoogleFonts.sumana(
-            fontSize: 20,
-            color: const Color(0xFF601700),
+            fontSize: 18,
+            color: const Color(0xff64C8D8),
             fontWeight: FontWeight.bold,
           ),
         ),
       ],
+    ),
+  );
+}
+
+Widget _styledButton(String text, Color textColor, VoidCallback onPressed) {
+  return SizedBox(
+    width: 320,
+    height: 48,
+    child: ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        elevation: 0,
+      ),
+      child: Text(
+        text,
+        style: GoogleFonts.sumana(
+          fontSize: 16,
+          color: textColor,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     ),
   );
 }
