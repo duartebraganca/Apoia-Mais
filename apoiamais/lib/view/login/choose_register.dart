@@ -11,10 +11,40 @@ class RegisterTypePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF4A5759), // A slate-gray background
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Stack(
+        body: Stack(
           children: [
+            // Background decorative blobs and stars
+            Positioned(
+              //topleft
+              top: 40,
+              left: 5,
+              child: Image.asset('assets/images/star_big.png', width: 150),
+            ),
+            Positioned(
+              //topright
+              top: 190,
+              right: 20,
+              child: Image.asset('assets/images/star_medium.png', width: 80),
+            ),
+            Positioned(
+              //bottomleft
+              bottom: 60,
+              left: 10,
+              child: Image.asset('assets/images/star_small.png', width: 110),
+            ),
+            Positioned(
+              //topright
+              top: -130,
+              right: -130,
+              child: Image.asset('assets/images/blob1.png', width: 500),
+            ),
+            Positioned(
+              //bottomleft
+              bottom: -100,
+              left: -140,
+              child: Image.asset('assets/images/blob2.png', width: 650),
+            ),
+
             Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -85,8 +115,7 @@ class RegisterTypePage extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
+      );
   }
 }
 

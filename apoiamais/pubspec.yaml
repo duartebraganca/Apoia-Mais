@@ -25,6 +25,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - lib/assets/images/map_placeholder.png
+    - assets/images/star_big.png
+    - assets/images/star_medium.png
+    - assets/images/star_small.png
+    - assets/images/blob1.png
+    - assets/images/blob2.png
+    - assets/images/map_placeholder.png
 
 
