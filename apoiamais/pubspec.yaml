@@ -15,6 +15,7 @@ dependencies:
   firebase_auth: ^5.0.1
   card_swiper: ^2.0.4
   intl: ^0.18.0
+  geolocator: ^9.0.2
 
 dev_dependencies:
   flutter_test:
