@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -107,6 +108,7 @@ class _EventsViewState extends State<EventsView> {
                         event['imageUrl'],
                         event['time'],
                         event['description'],
+                        event['location'], 
                       );
                     },
                     layout: SwiperLayout.STACK,
@@ -147,6 +149,7 @@ class _EventsViewState extends State<EventsView> {
   String imageUrl,
   String time,
   String description,
+  GeoPoint location, // Add location parameter
 ) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -185,7 +188,7 @@ class _EventsViewState extends State<EventsView> {
             const SizedBox(height: 12),
             Text(description),
             const SizedBox(height: 12),
-            _buildActionButtons(),
+            _buildActionButtons(location), // Pass location here
           ],
         ),
       ),
@@ -261,8 +264,7 @@ class _EventsViewState extends State<EventsView> {
 }
 
 
-
-  Widget _buildActionButtons() {
+  Widget _buildActionButtons(GeoPoint location) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -270,12 +272,34 @@ class _EventsViewState extends State<EventsView> {
         _buildIconButton(
           'Location',
           Icons.location_on_outlined,
-          onPressed: () {},
+          onPressed: () {
+            _openGoogleMaps(location.latitude, location.longitude);
+          },
         ),
         _buildIconButton('Upvote', Icons.star_outlined, onPressed: () {}),
       ],
     );
   }
+
+Future<void> _openGoogleMaps(double latitude, double longitude) async {
+  final Uri googleMapsUri = Uri.parse(
+    'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+  );
+
+  if (await canLaunchUrl(googleMapsUri)) {
+    await launchUrl(googleMapsUri, mode: LaunchMode.externalApplication);
+  } else {
+    // Fallback to browser
+    final Uri fallbackUri = Uri.parse(
+      'https://www.google.com/maps?q=$latitude,$longitude',
+    );
+    if (await canLaunchUrl(fallbackUri)) {
+      await launchUrl(fallbackUri, mode: LaunchMode.externalApplication);
+    } else {
+      throw 'Could not open Google Maps or fallback URL';
+    }
+  }
+}
 
   Widget _buildChangeLocationButton() {
     return Padding(
