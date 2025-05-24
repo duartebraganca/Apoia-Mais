@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:card_swiper/card_swiper.dart';
+import 'package:geolocator/geolocator.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -468,25 +469,73 @@ void _showFullScreenMap() {
   }
 
   Widget _buildCurrentLocationButton() {
-    return TextButton.icon(
-      onPressed: () {
-        // Handle current location selection
-      },
-      icon: const Icon(Icons.my_location, color: Color(0xFF5BA1AB), size: 20),
-      label: const Text(
-        'Use Current Location',
-        style: TextStyle(color: Color(0xFF5BA1AB)),
-      ),
-      style: TextButton.styleFrom(
-        backgroundColor: const Color(0x1A4B39EF),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Color(0xFF5BA1AB), width: 1),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      ),
+    return ElevatedButton.icon(
+    onPressed: _useCurrentLocation,
+    icon: const Icon(Icons.my_location),
+    label: const Text('Use Current Location'),
+    style: ElevatedButton.styleFrom(
+      backgroundColor: const Color.fromARGB(255, 235, 242, 244),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+    ),
+  );
+  }
+
+  Future<void> _useCurrentLocation() async {
+  try {
+    // Check and request location permissions
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        throw Exception('Location permissions are denied');
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      throw Exception('Location permissions are permanently denied');
+    }
+
+    // Get the current location
+    Position position = await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+
+    // Determine the district based on the coordinates
+    String detectedDistrict = _getDistrictFromCoordinates(
+      position.latitude,
+      position.longitude,
+    );
+
+    // Update the selected district
+    setState(() {
+      _selectedDistrict = detectedDistrict;
+    });
+
+    // Show a success message
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Detected district: $detectedDistrict')),
+    );
+  } catch (e) {
+    // Handle errors (e.g., permissions denied, location unavailable)
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Error: ${e.toString()}')),
     );
   }
+}
+
+String _getDistrictFromCoordinates(double latitude, double longitude) {
+  // Example mapping of coordinates to districts
+  if (latitude >= 41.15 && latitude <= 41.9 && longitude >= -8.7 && longitude <= -7.9) {
+    return 'Porto';
+  } else if (latitude >= 38.7 && latitude <= 39.5 && longitude >= -9.5 && longitude <= -8.8) {
+    return 'Lisboa';
+  } else if (latitude >= 40.2 && latitude <= 41.0 && longitude >= -8.6 && longitude <= -7.8) {
+    return 'Coimbra';
+  }
+  // Add more districts as needed
+  return 'Unknown';
+}
 
   Widget _buildContinueButton() {
     return SizedBox(
