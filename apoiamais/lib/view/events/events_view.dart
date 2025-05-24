@@ -346,22 +346,27 @@ class _EventsViewState extends State<EventsView> {
   }
 
   Widget _buildDistrictMapPreview() {
-  return Container(
-    height: 300,
-    decoration: BoxDecoration(
-      color: Colors.grey[200],
-      borderRadius: BorderRadius.circular(12),
-      boxShadow: const [
-        BoxShadow(
-          blurRadius: 4,
-          color: Color(0x20000000),
-          offset: Offset(0, 2),
-        ),
-      ],
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: _buildMapImage(),
+  return GestureDetector(
+    onTap: () {
+      _showFullScreenMap();
+    },
+    child: Container(
+      height: 300,
+      decoration: BoxDecoration(
+        color: Colors.grey[200],
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(
+            blurRadius: 4,
+            color: Color(0x20000000),
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: _buildMapImage(),
+      ),
     ),
   );
 }
@@ -370,7 +375,7 @@ Widget _buildMapImage() {
   return Stack(
     children: [
       Image.asset(
-        '../assets/images/map_placeholder.png',
+        'assets/images/map_placeholder.png',
         width: double.infinity,
         height: double.infinity,
         fit: BoxFit.cover,
@@ -379,6 +384,41 @@ Widget _buildMapImage() {
   );
 }
 
+void _showFullScreenMap() {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return Dialog(
+        backgroundColor: Colors.transparent,
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).pop();
+          },
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/images/map_placeholder.png',
+                  fit: BoxFit.contain, 
+                ),
+              ),
+              Positioned(
+                top: 40,
+                right: 20,
+                child: IconButton(
+                  icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
 
 
   Widget _buildDistrictDropdown() {
