@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:intl/intl.dart'; 
 
  
 class EventsView extends StatefulWidget {
@@ -106,9 +107,10 @@ class _EventsViewState extends State<EventsView> {
                         event['timePosted'],
                         event['category'],
                         event['imageUrl'],
-                        event['time'],
+                        event['date1'], // Pass the start date
+                        event['date2'], // Pass the end date
                         event['description'],
-                        event['location'], 
+                        event['location'], // Pass the location
                       );
                     },
                     layout: SwiperLayout.STACK,
@@ -141,16 +143,21 @@ class _EventsViewState extends State<EventsView> {
 }
 
 
-  Widget _buildEventCard(
+ Widget _buildEventCard(
   String title,
   String organization,
   String timePosted,
   String category,
   String imageUrl,
-  String time,
+  Timestamp date1, // Start date and time
+  Timestamp date2, // End date and time
   String description,
-  GeoPoint location, // Add location parameter
+  GeoPoint location,
 ) {
+  // Format the date and time
+  final String formattedStartDate = DateFormat('dd MMM yyyy, HH:mm').format(date1.toDate());
+  final String formattedEndDate = DateFormat('dd MMM yyyy, HH:mm').format(date2.toDate());
+
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 8),
     child: Container(
@@ -184,7 +191,7 @@ class _EventsViewState extends State<EventsView> {
             const SizedBox(height: 12),
             _buildNetworkImage(imageUrl),
             const SizedBox(height: 12),
-            _buildEventTime(time),
+            _buildEventTime(formattedStartDate, formattedEndDate), // Updated to use date1 and date2
             const SizedBox(height: 12),
             Text(description),
             const SizedBox(height: 12),
@@ -236,27 +243,18 @@ class _EventsViewState extends State<EventsView> {
     );
   }
 
-  Widget _buildEventTime(String timeRange) {
+Widget _buildEventTime(String startDate, String endDate) {
   return Row(
     children: [
-      const Text(
-        'TIME',
-        style: TextStyle(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      const Icon(Icons.access_time, color: Color(0xFF507583), size: 20),
       const SizedBox(width: 8),
-      const Text(
-        '..............................',
-        style: TextStyle(
-          color: Colors.grey,
-        ),
-      ),
-      const SizedBox(width: 8),
-      Text(
-        timeRange,
-        style: const TextStyle(
-          fontWeight: FontWeight.w500,
+      Expanded(
+        child: Text(
+          '$startDate \n$endDate', // Display the start and end times
+          style: const TextStyle(
+            color: Color(0xFF507583),
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     ],
