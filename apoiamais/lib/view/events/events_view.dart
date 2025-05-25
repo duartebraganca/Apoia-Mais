@@ -102,29 +102,44 @@ class _EventsViewState extends State<EventsView> {
                   children: [
                     Expanded(
                       child: Swiper(
-                        itemCount: events.length,
-                        itemBuilder: (context, index) {
-                          final event = events[index];
-                          final charityId = event['charity'].id;
-                          final charity = charityData[charityId];
+                      itemCount: events.length,
+                      itemBuilder: (context, index) {
+                        final event = events[index];
+                        final charityId = event['charity'].id;
+                        final charity = charityData[charityId];
 
-                          if (charity == null) {
-                            return const Center(child: Text('Charity data not found'));
-                          }
+                        if (charity == null) {
+                          return const Center(child: Text('Charity data not found'));
+                        }
 
-                          return _buildEventCard(
-                            event['title'],
-                            charity['name'], // Preloaded charity name
-                            charity['category'], // Preloaded charity category
-                            event['timePosted'],
-                            event['imageUrl'],
-                            event['date1'],
-                            event['date2'],
-                            event['description'],
-                            event['location'],
-                          );
-                        },
+                        return _buildEventCard(
+                          event['title'],
+                          charity['name'], // Charity name
+                          charity['category'], // Charity category
+                          charity['imageUrl'], // Charity logo URL
+                          event['timePosted'],
+                          event['imageUrl'], // Event descriptive image
+                          event['date1'],
+                          event['date2'],
+                          event['description'],
+                          event['location'],
+                        );
+                      },
+                      layout: SwiperLayout.STACK,
+                      itemWidth: MediaQuery.of(context).size.width * 0.85,
+                      itemHeight: MediaQuery.of(context).size.height * 0.75,
+                      duration: 300,
+                      viewportFraction: 0.82,
+                      pagination: const SwiperPagination(
+                        margin: EdgeInsets.only(bottom: 20),
+                        builder: DotSwiperPaginationBuilder(
+                          activeColor: Color(0xFF5BA1AB),
+                          color: Color(0xFFEEEEEE),
+                          size: 8,
+                          activeSize: 10,
+                        ),
                       ),
+                    ),
                     ),
                     const SizedBox(height: 24),
                     _buildChangeLocationButton(),
@@ -145,8 +160,9 @@ Widget _buildEventCard(
   String title,
   String charityName, // Name of the charity
   String charityCategory, // Category of the charity
+  String charityImageUrl,
   String timePosted,
-  String imageUrl,
+  String eventImageUrl,
   Timestamp date1, // Start date and time
   Timestamp date2, // End date and time
   String description,
@@ -178,7 +194,7 @@ Widget _buildEventCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildEventHeader(charityName, timePosted), // Use charity name
+            _buildEventHeader(charityName, timePosted, charityImageUrl), // Use charity name
             const SizedBox(height: 12),
             Text(
               charityCategory.toUpperCase(), // Use charity category
@@ -187,7 +203,7 @@ Widget _buildEventCard(
               ),
             ),
             const SizedBox(height: 12),
-            _buildNetworkImage(imageUrl),
+            _buildNetworkImage(eventImageUrl),
             const SizedBox(height: 12),
             _buildEventTime(formattedStartDate, formattedEndDate),
             const SizedBox(height: 12),
@@ -216,6 +232,7 @@ Widget _buildEventCard(
         charityData[doc.id] = {
           'name': doc['name'],
           'category': doc['category'],
+          'imageUrl': doc['imageUrl'],
         };
       }
 
@@ -223,7 +240,7 @@ Widget _buildEventCard(
 }
 
 
-  Widget _buildEventHeader(String organization, String timePosted) {
+  Widget _buildEventHeader(String organization, String timePosted, String charityImageUrl) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -234,7 +251,7 @@ Widget _buildEventCard(
             color: Colors.white,
             image: DecorationImage(
               fit: BoxFit.cover,
-              image: NetworkImage('https://basededadossocial.s3.amazonaws.com/media/public/logo/SeweWMFK3J1VBurCzrBOpWKg.png'),
+              image: NetworkImage(charityImageUrl),
             ),
             shape: BoxShape.circle,
           ),
