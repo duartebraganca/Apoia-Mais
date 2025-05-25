@@ -73,81 +73,79 @@ class _EventsViewState extends State<EventsView> {
           stream: _firestore
               .collection('events')
               .where('district', isEqualTo: _selectedDistrict)
-              .orderBy('date')
+              .orderBy('date1')
               .snapshots(),
           builder: (context, snapshot) {
-            if (snapshot.hasError) return Center(child: Text('Error: ${snapshot.error}'));
+            if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            }
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
             }
 
             final events = snapshot.data!.docs;
 
-            if (events.isEmpty) {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('No charity events found in this district'),
-                  const SizedBox(height: 24),
-                  _buildChangeLocationButton(),
-                ],
-              );
-            }
+            // Preload charity data
+            return FutureBuilder<Map<String, Map<String, dynamic>>>(
+              future: _preloadCharityData(events),
+              builder: (context, charitySnapshot) {
+                if (charitySnapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (charitySnapshot.hasError) {
+                  return Center(child: Text('Error loading charity data'));
+                }
 
-            return Column(
-              children: [
-                Expanded(
-                  child: Swiper(
-                    itemCount: events.length,
-                    itemBuilder: (context, index) {
-                      final event = events[index];
-                      return _buildEventCard(
-                        event['title'],
-                        event['organization'],
-                        event['timePosted'],
-                        event['category'],
-                        event['imageUrl'],
-                        event['date1'], // Pass the start date
-                        event['date2'], // Pass the end date
-                        event['description'],
-                        event['location'], // Pass the location
-                      );
-                    },
-                    layout: SwiperLayout.STACK,
-                    itemWidth: MediaQuery.of(context).size.width * 0.85, // Adjusted width
-                    itemHeight: MediaQuery.of(context).size.height * 0.75,
-                    duration: 300,
-                    viewportFraction: 0.82, // Better side visibility
-                    pagination: const SwiperPagination(
-                      margin: EdgeInsets.only(bottom: 20),
-                      builder: DotSwiperPaginationBuilder(
-                        activeColor: Color(0xFF5BA1AB),
-                        color: Color(0xFFEEEEEE),
-                        size: 8,
-                        activeSize: 10,
+                final charityData = charitySnapshot.data!;
+
+                return Column(
+                  children: [
+                    Expanded(
+                      child: Swiper(
+                        itemCount: events.length,
+                        itemBuilder: (context, index) {
+                          final event = events[index];
+                          final charityId = event['charity'].id;
+                          final charity = charityData[charityId];
+
+                          if (charity == null) {
+                            return const Center(child: Text('Charity data not found'));
+                          }
+
+                          return _buildEventCard(
+                            event['title'],
+                            charity['name'], // Preloaded charity name
+                            charity['category'], // Preloaded charity category
+                            event['timePosted'],
+                            event['imageUrl'],
+                            event['date1'],
+                            event['date2'],
+                            event['description'],
+                            event['location'],
+                          );
+                        },
                       ),
                     ),
-                  ),
-
-                ),
-                const SizedBox(height: 24),
-                _buildChangeLocationButton(),
-                const SizedBox(height: 40),
-              ],
+                    const SizedBox(height: 24),
+                    _buildChangeLocationButton(),
+                    const SizedBox(height: 40),
+                  ],
+                );
+              },
             );
           },
-        ),
+        ),     
       ),
     ],
   );
 }
 
 
- Widget _buildEventCard(
+Widget _buildEventCard(
   String title,
-  String organization,
+  String charityName, // Name of the charity
+  String charityCategory, // Category of the charity
   String timePosted,
-  String category,
   String imageUrl,
   Timestamp date1, // Start date and time
   Timestamp date2, // End date and time
@@ -180,10 +178,10 @@ class _EventsViewState extends State<EventsView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildEventHeader(organization, timePosted),
+            _buildEventHeader(charityName, timePosted), // Use charity name
             const SizedBox(height: 12),
             Text(
-              category.toUpperCase(),
+              charityCategory.toUpperCase(), // Use charity category
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -191,16 +189,37 @@ class _EventsViewState extends State<EventsView> {
             const SizedBox(height: 12),
             _buildNetworkImage(imageUrl),
             const SizedBox(height: 12),
-            _buildEventTime(formattedStartDate, formattedEndDate), // Updated to use date1 and date2
+            _buildEventTime(formattedStartDate, formattedEndDate),
             const SizedBox(height: 12),
             Text(description),
             const SizedBox(height: 12),
-            _buildActionButtons(location), // Pass location here
+            _buildActionButtons(location),
           ],
         ),
       ),
     ),
   );
+}
+
+    Future<Map<String, Map<String, dynamic>>> _preloadCharityData(
+      List<QueryDocumentSnapshot> events) async {
+      final Map<String, Map<String, dynamic>> charityData = {};
+
+      // Get all unique charity references
+      final charityRefs = events.map((event) => event['charity'] as DocumentReference).toSet();
+
+      // Fetch all charity documents in parallel
+      final charityDocs = await Future.wait(charityRefs.map((ref) => ref.get()));
+
+      // Store the charity data in a map
+      for (final doc in charityDocs) {
+        charityData[doc.id] = {
+          'name': doc['name'],
+          'category': doc['category'],
+        };
+      }
+
+      return charityData;
 }
 
 
