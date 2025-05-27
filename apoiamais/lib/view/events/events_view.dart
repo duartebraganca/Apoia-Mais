@@ -4,6 +4,7 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:intl/intl.dart'; 
+import 'detailed_event.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -207,9 +208,24 @@ Widget _buildEventCard(
             const SizedBox(height: 12),
             _buildEventTime(formattedStartDate, formattedEndDate),
             const SizedBox(height: 12),
-            Text(description),
+            Text(
+              description,
+              maxLines: 1, // Limit to 1 line
+              overflow: TextOverflow.ellipsis, // Add ellipsis if text overflows
+              style: const TextStyle(fontSize: 14),
+            ),
             const SizedBox(height: 12),
-            _buildActionButtons(location),
+            _buildActionButtons(
+              location,
+              title,
+              charityName,
+              charityCategory,
+              charityImageUrl,
+              eventImageUrl,
+              description,
+              formattedStartDate,
+              formattedEndDate,
+            ),
           ],
         ),
       ),
@@ -302,11 +318,37 @@ Widget _buildEventTime(String startDate, String endDate) {
 }
 
 
-  Widget _buildActionButtons(GeoPoint location) {
+  Widget _buildActionButtons(
+    GeoPoint location,
+    String title,
+    String charityName,
+    String charityCategory,
+    String charityImageUrl,
+    String eventImageUrl,
+    String description,
+    String formattedStartDate,
+    String formattedEndDate,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildTextButton('+ More', onPressed: () {}),
+        _buildTextButton('+ More', onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => EventDetailsPage(
+                title: title,
+                charityName: charityName,
+                charityCategory: charityCategory,
+                charityImageUrl: charityImageUrl,
+                eventImageUrl: eventImageUrl,
+                description: description,
+                formattedStartDate: formattedStartDate,
+                formattedEndDate: formattedEndDate,
+              ),
+            ),
+          );
+        }),
         _buildIconButton(
           'Location',
           Icons.location_on_outlined,
@@ -686,6 +728,3 @@ Widget _buildNetworkImage(String imageUrl) {
     ),
   );
 }
-
-
-
