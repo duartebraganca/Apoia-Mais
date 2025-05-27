@@ -257,23 +257,27 @@ Widget _buildEventCard(
           ),
         ),
         const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              organization,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
+        Expanded( // Wrap the Column with Expanded to prevent overflow
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                organization,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+                maxLines: 1, // Limit to 1 line
+                overflow: TextOverflow.ellipsis, // Add ellipsis if text overflows
               ),
-            ),
-            Text(
-              'posted $timePosted',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
+              Text(
+                'posted $timePosted',
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
