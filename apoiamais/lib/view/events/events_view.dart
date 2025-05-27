@@ -59,7 +59,7 @@ class _EventsViewState extends State<EventsView> {
     children: [
       const SizedBox(height: 16),
       Text(
-        'Today in $_selectedDistrict',
+        'Soon in $_selectedDistrict',
         style: const TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
