@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:intl/intl.dart'; 
 import 'detailed_event.dart';
+import 'upvote_button.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -18,6 +19,8 @@ class _EventsViewState extends State<EventsView> {
   bool _isSelectingDistrict = false;
   
   String? _selectedDistrict = 'Porto';
+
+  final SwiperController _swiperController = SwiperController();
 
 
   final List<String> _districts = [
@@ -41,7 +44,10 @@ class _EventsViewState extends State<EventsView> {
     'Viseu',
   ];
 
-    final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+
+  final Set<String> _upvotedEvents = {};
 
 
   @override
@@ -109,6 +115,9 @@ class _EventsViewState extends State<EventsView> {
                         final charityId = event['charity'].id;
                         final charity = charityData[charityId];
 
+                        final eventId = event.id;
+                        final upvotes = event['upvotes'] ?? 0;
+
                         if (charity == null) {
                           return const Center(child: Text('Charity data not found'));
                         }
@@ -124,6 +133,7 @@ class _EventsViewState extends State<EventsView> {
                           event['date2'],
                           event['description'],
                           event['location'],
+                          eventId,
                         );
                       },
                       layout: SwiperLayout.STACK,
@@ -168,6 +178,7 @@ Widget _buildEventCard(
   Timestamp date2, // End date and time
   String description,
   GeoPoint location,
+  String eventId, // Event ID
 ) {
   // Format the date and time
   final String formattedStartDate = DateFormat('dd MMM yyyy, HH:mm').format(date1.toDate());
@@ -217,6 +228,7 @@ Widget _buildEventCard(
             const SizedBox(height: 12),
             _buildActionButtons(
               location,
+              eventId,
               title,
               charityName,
               charityCategory,
@@ -298,6 +310,7 @@ Widget _buildEventCard(
       ],
     );
   }
+  
 
 Widget _buildEventTime(String startDate, String endDate) {
   return Row(
@@ -305,7 +318,7 @@ Widget _buildEventTime(String startDate, String endDate) {
       const Icon(Icons.access_time, color: Color(0xFF507583), size: 20),
       const SizedBox(width: 8),
       Expanded(
-        child: Text(
+                child: Text(
           '$startDate \n$endDate', // Display the start and end times
           style: const TextStyle(
             color: Color(0xFF507583),
@@ -319,47 +332,93 @@ Widget _buildEventTime(String startDate, String endDate) {
 
 
   Widget _buildActionButtons(
-    GeoPoint location,
-    String title,
-    String charityName,
-    String charityCategory,
-    String charityImageUrl,
-    String eventImageUrl,
-    String description,
-    String formattedStartDate,
-    String formattedEndDate,
-  ) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _buildTextButton('+ More', onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => EventDetailsPage(
-                title: title,
-                charityName: charityName,
-                charityCategory: charityCategory,
-                charityImageUrl: charityImageUrl,
-                eventImageUrl: eventImageUrl,
-                description: description,
-                formattedStartDate: formattedStartDate,
-                formattedEndDate: formattedEndDate,
-              ),
+  GeoPoint location,
+  String eventId, // Add event ID
+  String title,
+  String charityName,
+  String charityCategory,
+  String charityImageUrl,
+  String eventImageUrl,
+  String description,
+  String formattedStartDate,
+  String formattedEndDate,
+) {
+
+final bool isUpvoted = _upvotedEvents.contains(eventId);
+
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      _buildTextButton('+ More', onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => EventDetailsPage(
+              title: title,
+              charityName: charityName,
+              charityCategory: charityCategory,
+              charityImageUrl: charityImageUrl,
+              eventImageUrl: eventImageUrl,
+              description: description,
+              formattedStartDate: formattedStartDate,
+              formattedEndDate: formattedEndDate,
             ),
-          );
-        }),
-        _buildIconButton(
-          'Location',
-          Icons.location_on_outlined,
-          onPressed: () {
-            _openGoogleMaps(location.latitude, location.longitude);
-          },
-        ),
-        _buildIconButton('Upvote', Icons.star_outlined, onPressed: () {}),
-      ],
-    );
+          ),
+        );
+      }),
+      _buildIconButton(
+        'Location',
+        Icons.location_on_outlined,
+        onPressed: () {
+          _openGoogleMaps(location.latitude, location.longitude);
+        },
+      ),
+      UpvoteButton(
+              eventId: eventId,
+              initialIsUpvoted: isUpvoted,
+              onToggle: _handleUpvoteToggle,
+            ),
+    ],
+  );
+}
+
+
+Future<void> _toggleUpvote(String eventId) async {
+  final bool isUpvoted = _upvotedEvents.contains(eventId);
+
+  // Update the local state for the specific event
+  setState(() {
+    if (isUpvoted) {
+      // Remove upvote locally
+      _upvotedEvents.remove(eventId);
+    } else {
+      // Add upvote locally
+      _upvotedEvents.add(eventId);
+    }
+  });
+
+}
+
+void _handleUpvoteToggle(String eventId, bool isUpvoted) async {
+  if (isUpvoted) {
+    _upvotedEvents.add(eventId);
+  } else {
+    _upvotedEvents.remove(eventId);
   }
+
+  // Update Firestore in the background
+  try {
+    final eventRef = _firestore.collection('events').doc(eventId);
+
+    if (isUpvoted) {
+      await eventRef.update({'upvotes': FieldValue.increment(1)});
+    } else {
+      await eventRef.update({'upvotes': FieldValue.increment(-1)});
+    }
+  } catch (e) {
+    print('Error toggling upvote: $e');
+  }
+}
 
 Future<void> _openGoogleMaps(double latitude, double longitude) async {
   final Uri googleMapsUri = Uri.parse(
