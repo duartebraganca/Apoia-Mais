@@ -17,6 +17,7 @@ dependencies:
   intl: ^0.18.0
   geolocator: ^9.0.2
   url_launcher: ^6.1.7
+  add_2_calendar: ^2.0.0
 
 dev_dependencies:
   flutter_test:

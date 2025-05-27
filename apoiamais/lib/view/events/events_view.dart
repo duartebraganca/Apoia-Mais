@@ -4,6 +4,7 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:intl/intl.dart'; 
+import 'package:add_2_calendar/add_2_calendar.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -15,6 +16,8 @@ class EventsView extends StatefulWidget {
 
 class _EventsViewState extends State<EventsView> {
   bool _isSelectingDistrict = false;
+
+  int? _expandedCardIndex;
   
   String? _selectedDistrict = 'Porto';
 
@@ -123,6 +126,7 @@ class _EventsViewState extends State<EventsView> {
                           event['date2'],
                           event['description'],
                           event['location'],
+                          index,
                         );
                       },
                       layout: SwiperLayout.STACK,
@@ -158,25 +162,34 @@ class _EventsViewState extends State<EventsView> {
 
 Widget _buildEventCard(
   String title,
-  String charityName, // Name of the charity
-  String charityCategory, // Category of the charity
+  String charityName,
+  String charityCategory,
   String charityImageUrl,
   String timePosted,
   String eventImageUrl,
-  Timestamp date1, // Start date and time
-  Timestamp date2, // End date and time
+  Timestamp date1,
+  Timestamp date2,
   String description,
   GeoPoint location,
+  int index, // Add index to track which card is expanded
 ) {
   // Format the date and time
   final String formattedStartDate = DateFormat('dd MMM yyyy, HH:mm').format(date1.toDate());
   final String formattedEndDate = DateFormat('dd MMM yyyy, HH:mm').format(date2.toDate());
 
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8),
-    child: Container(
+  final bool isExpanded = _expandedCardIndex == index;
+
+  return GestureDetector(
+    onTap: () {
+      setState(() {
+        _expandedCardIndex = isExpanded ? null : index; // Toggle expanded state
+      });
+    },
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.9,
+        maxHeight: isExpanded ? MediaQuery.of(context).size.height * 0.75 : 300,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -194,10 +207,10 @@ Widget _buildEventCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildEventHeader(charityName, timePosted, charityImageUrl), // Use charity name
+            _buildEventHeader(charityName, timePosted, charityImageUrl),
             const SizedBox(height: 12),
             Text(
-              charityCategory.toUpperCase(), // Use charity category
+              charityCategory.toUpperCase(),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -207,7 +220,33 @@ Widget _buildEventCard(
             const SizedBox(height: 12),
             _buildEventTime(formattedStartDate, formattedEndDate),
             const SizedBox(height: 12),
-            Text(description),
+            isExpanded
+                ? Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(description),
+                          const SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            onPressed: () => _addToCalendar(
+                              title,
+                              description,
+                              date1.toDate(),
+                              date2.toDate(),
+                            ),
+                            icon: const Icon(Icons.calendar_today),
+                            label: const Text('Add to Calendar'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                : Text(
+                    description,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
             const SizedBox(height: 12),
             _buildActionButtons(location),
           ],
@@ -237,6 +276,18 @@ Widget _buildEventCard(
       }
 
       return charityData;
+}
+
+  void _addToCalendar(String title, String description, DateTime startDate, DateTime endDate) {
+  final Event event = Event(
+    title: title,
+    description: description,
+    location: '',
+    startDate: startDate,
+    endDate: endDate,
+  );
+
+  Add2Calendar.addEvent2Cal(event);
 }
 
 
