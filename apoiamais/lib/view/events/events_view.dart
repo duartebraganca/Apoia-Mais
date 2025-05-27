@@ -4,6 +4,7 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:intl/intl.dart'; 
+import 'detailed_event.dart';
 
  
 class EventsView extends StatefulWidget {
@@ -59,7 +60,7 @@ class _EventsViewState extends State<EventsView> {
     children: [
       const SizedBox(height: 16),
       Text(
-        'Today in $_selectedDistrict',
+        'Soon in $_selectedDistrict',
         style: const TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
@@ -73,82 +74,96 @@ class _EventsViewState extends State<EventsView> {
           stream: _firestore
               .collection('events')
               .where('district', isEqualTo: _selectedDistrict)
-              .orderBy('date')
+              .orderBy('date1')
               .snapshots(),
           builder: (context, snapshot) {
-            if (snapshot.hasError) return Center(child: Text('Error: ${snapshot.error}'));
+            if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            }
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
             }
 
             final events = snapshot.data!.docs;
 
-            if (events.isEmpty) {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('No charity events found in this district'),
-                  const SizedBox(height: 24),
-                  _buildChangeLocationButton(),
-                ],
-              );
-            }
+            // Preload charity data
+            return FutureBuilder<Map<String, Map<String, dynamic>>>(
+              future: _preloadCharityData(events),
+              builder: (context, charitySnapshot) {
+                if (charitySnapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (charitySnapshot.hasError) {
+                  return Center(child: Text('Error loading charity data'));
+                }
 
-            return Column(
-              children: [
-                Expanded(
-                  child: Swiper(
-                    itemCount: events.length,
-                    itemBuilder: (context, index) {
-                      final event = events[index];
-                      return _buildEventCard(
-                        event['title'],
-                        event['organization'],
-                        event['timePosted'],
-                        event['category'],
-                        event['imageUrl'],
-                        event['date1'], // Pass the start date
-                        event['date2'], // Pass the end date
-                        event['description'],
-                        event['location'], // Pass the location
-                      );
-                    },
-                    layout: SwiperLayout.STACK,
-                    itemWidth: MediaQuery.of(context).size.width * 0.85, // Adjusted width
-                    itemHeight: MediaQuery.of(context).size.height * 0.75,
-                    duration: 300,
-                    viewportFraction: 0.82, // Better side visibility
-                    pagination: const SwiperPagination(
-                      margin: EdgeInsets.only(bottom: 20),
-                      builder: DotSwiperPaginationBuilder(
-                        activeColor: Color(0xFF5BA1AB),
-                        color: Color(0xFFEEEEEE),
-                        size: 8,
-                        activeSize: 10,
+                final charityData = charitySnapshot.data!;
+
+                return Column(
+                  children: [
+                    Expanded(
+                      child: Swiper(
+                      itemCount: events.length,
+                      itemBuilder: (context, index) {
+                        final event = events[index];
+                        final charityId = event['charity'].id;
+                        final charity = charityData[charityId];
+
+                        if (charity == null) {
+                          return const Center(child: Text('Charity data not found'));
+                        }
+
+                        return _buildEventCard(
+                          event['title'],
+                          charity['name'], // Charity name
+                          charity['category'], // Charity category
+                          charity['imageUrl'], // Charity logo URL
+                          event['timePosted'],
+                          event['imageUrl'], // Event descriptive image
+                          event['date1'],
+                          event['date2'],
+                          event['description'],
+                          event['location'],
+                        );
+                      },
+                      layout: SwiperLayout.STACK,
+                      itemWidth: MediaQuery.of(context).size.width * 0.85,
+                      itemHeight: MediaQuery.of(context).size.height * 0.75,
+                      duration: 300,
+                      viewportFraction: 0.82,
+                      pagination: const SwiperPagination(
+                        margin: EdgeInsets.only(bottom: 20),
+                        builder: DotSwiperPaginationBuilder(
+                          activeColor: Color(0xFF5BA1AB),
+                          color: Color(0xFFEEEEEE),
+                          size: 8,
+                          activeSize: 10,
+                        ),
                       ),
                     ),
-                  ),
-
-                ),
-                const SizedBox(height: 24),
-                _buildChangeLocationButton(),
-                const SizedBox(height: 40),
-              ],
+                    ),
+                    const SizedBox(height: 24),
+                    _buildChangeLocationButton(),
+                    const SizedBox(height: 40),
+                  ],
+                );
+              },
             );
           },
-        ),
+        ),     
       ),
     ],
   );
 }
 
 
- Widget _buildEventCard(
+Widget _buildEventCard(
   String title,
-  String organization,
+  String charityName, // Name of the charity
+  String charityCategory, // Category of the charity
+  String charityImageUrl,
   String timePosted,
-  String category,
-  String imageUrl,
+  String eventImageUrl,
   Timestamp date1, // Start date and time
   Timestamp date2, // End date and time
   String description,
@@ -180,22 +195,37 @@ class _EventsViewState extends State<EventsView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildEventHeader(organization, timePosted),
+            _buildEventHeader(charityName, timePosted, charityImageUrl), // Use charity name
             const SizedBox(height: 12),
             Text(
-              category.toUpperCase(),
+              charityCategory.toUpperCase(), // Use charity category
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 12),
-            _buildNetworkImage(imageUrl),
+            _buildNetworkImage(eventImageUrl),
             const SizedBox(height: 12),
-            _buildEventTime(formattedStartDate, formattedEndDate), // Updated to use date1 and date2
+            _buildEventTime(formattedStartDate, formattedEndDate),
             const SizedBox(height: 12),
-            Text(description),
+            Text(
+              description,
+              maxLines: 1, // Limit to 1 line
+              overflow: TextOverflow.ellipsis, // Add ellipsis if text overflows
+              style: const TextStyle(fontSize: 14),
+            ),
             const SizedBox(height: 12),
-            _buildActionButtons(location), // Pass location here
+            _buildActionButtons(
+              location,
+              title,
+              charityName,
+              charityCategory,
+              charityImageUrl,
+              eventImageUrl,
+              description,
+              formattedStartDate,
+              formattedEndDate,
+            ),
           ],
         ),
       ),
@@ -203,8 +233,30 @@ class _EventsViewState extends State<EventsView> {
   );
 }
 
+    Future<Map<String, Map<String, dynamic>>> _preloadCharityData(
+      List<QueryDocumentSnapshot> events) async {
+      final Map<String, Map<String, dynamic>> charityData = {};
 
-  Widget _buildEventHeader(String organization, String timePosted) {
+      // Get all unique charity references
+      final charityRefs = events.map((event) => event['charity'] as DocumentReference).toSet();
+
+      // Fetch all charity documents in parallel
+      final charityDocs = await Future.wait(charityRefs.map((ref) => ref.get()));
+
+      // Store the charity data in a map
+      for (final doc in charityDocs) {
+        charityData[doc.id] = {
+          'name': doc['name'],
+          'category': doc['category'],
+          'imageUrl': doc['imageUrl'],
+        };
+      }
+
+      return charityData;
+}
+
+
+  Widget _buildEventHeader(String organization, String timePosted, String charityImageUrl) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -215,29 +267,33 @@ class _EventsViewState extends State<EventsView> {
             color: Colors.white,
             image: DecorationImage(
               fit: BoxFit.cover,
-              image: NetworkImage('https://basededadossocial.s3.amazonaws.com/media/public/logo/SeweWMFK3J1VBurCzrBOpWKg.png'),
+              image: NetworkImage(charityImageUrl),
             ),
             shape: BoxShape.circle,
           ),
         ),
         const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              organization,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
+        Expanded( // Wrap the Column with Expanded to prevent overflow
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                organization,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+                maxLines: 1, // Limit to 1 line
+                overflow: TextOverflow.ellipsis, // Add ellipsis if text overflows
               ),
-            ),
-            Text(
-              'posted $timePosted',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
+              Text(
+                'posted $timePosted',
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -262,11 +318,37 @@ Widget _buildEventTime(String startDate, String endDate) {
 }
 
 
-  Widget _buildActionButtons(GeoPoint location) {
+  Widget _buildActionButtons(
+    GeoPoint location,
+    String title,
+    String charityName,
+    String charityCategory,
+    String charityImageUrl,
+    String eventImageUrl,
+    String description,
+    String formattedStartDate,
+    String formattedEndDate,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildTextButton('+ More', onPressed: () {}),
+        _buildTextButton('+ More', onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => EventDetailsPage(
+                title: title,
+                charityName: charityName,
+                charityCategory: charityCategory,
+                charityImageUrl: charityImageUrl,
+                eventImageUrl: eventImageUrl,
+                description: description,
+                formattedStartDate: formattedStartDate,
+                formattedEndDate: formattedEndDate,
+              ),
+            ),
+          );
+        }),
         _buildIconButton(
           'Location',
           Icons.location_on_outlined,
@@ -646,6 +728,3 @@ Widget _buildNetworkImage(String imageUrl) {
     ),
   );
 }
-
-
-
