@@ -20,7 +20,8 @@ class AuthLayout extends StatelessWidget {
           builder: (context, snapshot) {
             Widget widget;
             if (snapshot.hasData) {
-              widget =  MaterialApp(home: Scaffold(appBar: SharedAppBar(), body: Nav()));
+              widget =  MaterialApp(
+                home: Scaffold(appBar: SharedAppBar(), body: Nav()));
             } else {
               widget = const RegisterTypePage();
             }
