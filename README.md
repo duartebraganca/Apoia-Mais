@@ -244,3 +244,8 @@ As a result, we made the collective decision to fully refactor all in-app pages 
 Through this process, we successfully rebuilt satisfying versions of all the app’s pages and implemented Firebase integration effectively. Connection between pages is still shakey, especially the login and register pages, which is something we'll work through the next sprint. This not only set a more solid foundation for future sprints but also re-energized the team with a renewed sense of purpose and technical confidence.
 
 ### Sprint 3
+Sprint 3 focused on solidifying the core functionalities of our app, with particular emphasis on improving database interactions and refining key user flows. One of the major achievements this sprint was enhancing the browsing experience on the charity pages — we implemented better filtering for action areas and expanded the database with new charity instances, allowing users to explore a richer set of options.
+
+Another significant milestone was improving the registration process. We refined the database logic so that when a new user signs up, their profile is automatically updated with the correct information and assigned the appropriate user type. This backend progress was crucial to ensuring a smoother, more reliable experience for both new and returning users. Logic for the badges was also implemented (participate in event -> Updates Profile in number of events and eventually badges).
+
+While this sprint didn’t deliver many visible or flashy front-end updates, it laid important groundwork for the app’s stability. Overall, Sprint 3 was a foundational sprint — less exciting visually, but essential for ensuring the app’s technical robustness.
