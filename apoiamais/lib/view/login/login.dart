@@ -46,7 +46,6 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildExploreButton(),
                   _buildLogo(),
                   const SizedBox(height: 32),
                   _buildUsernameField(),
@@ -66,40 +65,7 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget _buildExploreButton() {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.5,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: borderColor, width: 3),
-          ),
-        ),
-        onPressed: () {
-          Navigator.pop(context);
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const MaterialApp(
-                home: Scaffold(appBar: SharedAppBar(), body: Nav()),
-              ),
-            ),
-          );
-        },
-        child: Text(
-          'Debug',
-          style: GoogleFonts.sumana(
-            fontSize: 20,
-            color: primaryColor,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
+
 
   Widget _buildErrorMessage() {
     return Padding(
