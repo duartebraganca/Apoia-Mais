@@ -1,10 +1,8 @@
-# 2LEIC10T5
-
 # Apoia+ Development Report
 
 Welcome to the documentation pages of Apoia+!
 
-This Software Development Report, tailored for LEIC-ES-2024-25, provides comprehensive details about _Apoia+_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
+This Software Development Report, tailored for LEIC-ES-2024-25 (Software Engineering class project), provides comprehensive details about _Apoia+_, from high-level vision to low-level implementation decisions. It’s organised by the following activities. 
 
 * [Business modeling](#Business-Modelling) 
   * [Product Vision](#Product-Vision)
